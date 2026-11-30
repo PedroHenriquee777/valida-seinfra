@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-// Precisa ser igual às classes duration-500 usadas nas transições.
 export const FADE_DURATION_MS = 500;
 
 type LoadingScreenProps = {
