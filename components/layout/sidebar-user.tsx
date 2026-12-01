@@ -24,7 +24,7 @@ export function SidebarUser({ user }: SidebarUserProps) {
                 <CircleUserRound aria-hidden="true" className="size-9 shrink-0 text-white" />
 
                 <div className="min-w-0 leading-tight">
-                    <p className="truncate texte-base font-bold text-white">{user.name}</p>
+                    <p className="truncate text-base font-bold text-white">{user.name}</p>
                     <p className="truncate text-sm font-semibold text-sidebar-foreground">
                         {user.department}
                     </p>
@@ -37,7 +37,7 @@ export function SidebarUser({ user }: SidebarUserProps) {
             <Button
                 type="button"
                 onClick={handleLogout}
-                className="mt-5 h-9 cursor-pointer gap-2 rounded-md     bg-destructive px-3 text-white hover:bg-destructive/85"
+                className="mt-5 h-9 cursor-pointer gap-2 rounded-md bg-destructive px-3 text-white hover:bg-destructive/85"
             >
                 <LogOut aria-hidden="true" className="size-5" />
                 Sair
