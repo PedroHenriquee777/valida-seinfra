@@ -10,6 +10,13 @@ type SidebarNavProps = {
     onNavigate?: () => void;
 };
 
+function isActiveRoute(pathname: string, href: string) {
+  // a rota raiz só fica ativa quando o caminho é exatamente "/"
+  if (href === "/") return pathname === "/";
+
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
+
 export function SidebarNav({ onNavigate }: SidebarNavProps) {
   const pathname = usePathname();
 
@@ -17,7 +24,7 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
     <nav aria-label="Menu principal">
       <ul>
         {NAV_ITEMS.map(({ label, href, icon: Icon }) => {
-          const isActive = pathname === href || pathname.startsWith(`${href}/`);
+          const isActive = isActiveRoute(pathname, href);
 
           return (
             <li key={href}>
