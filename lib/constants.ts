@@ -19,7 +19,7 @@ type NavItem = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Início", href: "/dashboard", icon: House },
+  { label: "Início", href: "/inicio", icon: House },
   { label: "Empresas", href: "/empresas", icon: Building2 },
   { label: "Obras", href: "/obras", icon: Construction },
   { label: "Medições", href: "/medicoes", icon: PencilRuler },
