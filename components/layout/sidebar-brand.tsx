@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function SidebarBrand() {
     return (
-        <div className="flex items-center gap 2.5">
+        <div className="flex items-center gap-2.5">
             <Image
                 src="/assets/images/logo.png"
                 alt="Logo do ValidaSEINFRA"
