@@ -70,6 +70,10 @@
   --color-blue-500: var(--blue-500);
   --color-blue-600: var(--blue-600);
   --color-orange-400: var(--orange-400);
+
+  --color-green-500: var(--green-500);
+  --color-purple-700: var(--purple-700);
+  --color-gray-800: var(--gray-800);
 }
 
 :root {
