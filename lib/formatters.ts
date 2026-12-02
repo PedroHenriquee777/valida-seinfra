@@ -14,3 +14,9 @@ export function formatCnpj(value: string): string {
 export function formatCode(value: string): string {
   return onlyDigits(value).slice(0, 6);
 }
+
+export function formatDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-");
+
+  return `${day}/${month}/${year}`;
+}
