@@ -72,7 +72,7 @@ export function LoginForm() {
     setIsLeaving(true);
     await new Promise((resolver) => setTimeout(resolver, FADE_DURATION_MS));
 
-    router.replace("/dashboard");
+    router.replace("/inicio");
   }
 
   return (
