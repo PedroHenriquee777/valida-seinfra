@@ -32,7 +32,7 @@ function AnalyzeButton({ item, className }: AnalyzeButtonProps) {
       // TEMPORÁRIO: levar para a tela de análise quando ela existir.
       aria-label={`Analisar ${item.document} da obra ${item.work}`}
       className={cn(
-        "cursor-pointer rounded-md border-blue-600 px-3 text-xs text-blue-600 hover:text-blue-600",
+        "cursor-pointer rounded-sm border-[1.5px] border-blue-600 bg-card px-3 text-xs text-blue-600 hover:bg-blue-600/10 hover:text-blue-600",
         className,
       )}
     >
