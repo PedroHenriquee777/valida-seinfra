@@ -7,6 +7,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { ClipboardCheck } from "lucide-react";
+
 import { formatDate } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
 import type { PendingAnalysis } from "@/types/dashboard";
@@ -41,7 +43,23 @@ function AnalyzeButton({ item, className }: AnalyzeButtonProps) {
   );
 }
 
+function EmptyState() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-card-border bg-card px-4 py-12 text-center">
+      <ClipboardCheck aria-hidden className="size-10 text-green-500" />
+      <p className="font-bold text-primary">Nenhuma análise pendente</p>
+      <p className="text-sm text-muted-foreground">
+        Você está em dia! Novos documentos enviados aparecerão aqui.
+      </p>
+    </div>
+  );
+}
+
 export function PendingAnalyses({ items }: PendingAnalysesProps) {
+  if (items.length === 0) {
+    return <EmptyState />;
+  }
+  
   return (
     <>
       <div className="hidden overflow-hidden rounded-lg border border-card-border bg-card md:block">
