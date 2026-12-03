@@ -12,6 +12,5 @@ export type PendingAnalysis = {
     work: string;
     document: string;
     company: string;
-    // data no formato iso (AAAA-MM-DD)
     sentAt: string;
 };
