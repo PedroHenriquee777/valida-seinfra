@@ -2,9 +2,9 @@ import { cn } from "@/lib/utils";
 import type { DashboardStat, StatColor } from "@/types/dashboard";
 
 const VALUE_COLOR: Record<StatColor, string> = {
-    blue:"text-blue-500",
-    purple:"text-purple-700",
-    orange:"text-orange-400",
+    blue: "text-blue-500",
+    purple: "text-purple-700",
+    orange: "text-orange-400",
     green: "text-green-500",
 };
 
