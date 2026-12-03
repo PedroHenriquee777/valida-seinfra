@@ -15,8 +15,8 @@ type PendingAnalysesProps = {
   items: PendingAnalysis[];
 };
 
-const headClass = "h-12 px-4 text-center font-semibold whitespace-normal text-gray-800";
-const cellClass = "h-15 px-4 text-center whitespace-normal";
+const HEAD_CLASS = "h-12 px-4 text-center font-semibold whitespace-normal text-gray-800";
+const CELL_CLASS = "h-15 px-4 text-center whitespace-normal";
 
 type AnalyzeButtonProps = {
   item: PendingAnalysis;
@@ -48,30 +48,30 @@ export function PendingAnalyses({ items }: PendingAnalysesProps) {
         <Table>
           <TableHeader className="bg-table-header">
             <TableRow className="border-row-divider hover:bg-transparent">
-              <TableHead className={headClass}>Obra</TableHead>
-              <TableHead className={headClass}>Documento</TableHead>
-              <TableHead className={headClass}>Empresa</TableHead>
-              <TableHead className={headClass}>Enviado em</TableHead>
-              <TableHead className={headClass}>Ação</TableHead>
+              <TableHead className={HEAD_CLASS}>Obra</TableHead>
+              <TableHead className={HEAD_CLASS}>Documento</TableHead>
+              <TableHead className={HEAD_CLASS}>Empresa</TableHead>
+              <TableHead className={HEAD_CLASS}>Enviado em</TableHead>
+              <TableHead className={HEAD_CLASS}>Ação</TableHead>
             </TableRow>
           </TableHeader>
 
           <TableBody>
             {items.map((item) => (
               <TableRow key={item.id} className="border-row-divider hover:bg-table-header/50">
-                <TableCell className={cn(cellClass, "font-bold text-primary")}>
+                <TableCell className={cn(CELL_CLASS, "font-bold text-primary")}>
                   {item.work}
                 </TableCell>
-                <TableCell className={cn(cellClass, "text-foreground")}>
+                <TableCell className={cn(CELL_CLASS, "text-foreground")}>
                   {item.document}
                 </TableCell>
-                <TableCell className={cn(cellClass, "text-gray-800")}>
+                <TableCell className={cn(CELL_CLASS, "text-gray-800")}>
                   {item.company}
                 </TableCell>
-                <TableCell className={cn(cellClass, "text-gray-800")}>
+                <TableCell className={cn(CELL_CLASS, "text-gray-800")}>
                   {formatDate(item.sentAt)}
                 </TableCell>
-                <TableCell className={cellClass}>
+                <TableCell className={CELL_CLASS}>
                   <AnalyzeButton item={item} />
                 </TableCell>
               </TableRow>
