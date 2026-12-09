@@ -2,15 +2,26 @@
 
 import { ChevronDown, Search } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Input } from "@/components/ui/input";
+import type { CompanyStatusFilter } from "@/lib/companies";
 
 const SEARCH_DEBOUNCE_MS = 300;
 
+const STATUS_OPTIONS: { value: CompanyStatusFilter; label: string }[] = [
+  { value: "all", label: "Todos os status" },
+  { value: "active", label: "Ativa" },
+  { value: "inactive", label: "Inativa" },
+];
+
+function isStatusFilter(value: string): value is CompanyStatusFilter {
+  return STATUS_OPTIONS.some((option) => option.value === value);
+}
+
 type CompanyFiltersProps = {
   defaultSearch: string;
-  defaultStatus: string;
+  defaultStatus: CompanyStatusFilter;
   total: number;
 };
 
@@ -24,15 +35,38 @@ export function CompanyFilters({
   const searchParams = useSearchParams();
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
+  const [search, setSearch] = useState(defaultSearch);
+  const [status, setStatus] = useState(defaultStatus);
+  const [prevDefaultSearch, setPrevDefaultSearch] = useState(defaultSearch);
+  const [prevDefaultStatus, setPrevDefaultStatus] = useState(defaultStatus);
+
+  // sincroniza com a URL quando ela muda por fora (voltar, link, limpar filtros)
+  if (defaultSearch !== prevDefaultSearch) {
+    setPrevDefaultSearch(defaultSearch);
+    // não sobrescreve o que está sendo digitado (ex.: espaço no fim)
+    if (defaultSearch !== search.trim()) setSearch(defaultSearch);
+  }
+
+  if (defaultStatus !== prevDefaultStatus) {
+    setPrevDefaultStatus(defaultStatus);
+    setStatus(defaultStatus);
+  }
+
   useEffect(() => () => clearTimeout(timeoutRef.current), []);
 
-  function updateParam(key: string, value: string) {
+  function updateParams(values: { search: string; status: CompanyStatusFilter }) {
     const params = new URLSearchParams(searchParams.toString());
 
-    if (value) {
-      params.set(key, value);
+    if (values.search) {
+      params.set("search", values.search);
     } else {
-      params.delete(key);
+      params.delete("search");
+    }
+
+    if (values.status !== "all") {
+      params.set("status", values.status);
+    } else {
+      params.delete("status");
     }
 
     // qualquer mudança de filtro volta para a primeira página
@@ -43,11 +77,22 @@ export function CompanyFilters({
   }
 
   function handleSearchChange(value: string) {
+    setSearch(value);
+
     clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(
-      () => updateParam("search", value.trim()),
+      () => updateParams({ search: value.trim(), status }),
       SEARCH_DEBOUNCE_MS,
     );
+  }
+
+  function handleStatusChange(value: string) {
+    if (!isStatusFilter(value)) return;
+
+    // cancela a busca pendente e aplica tudo de uma vez, sem sobrescrever o status
+    clearTimeout(timeoutRef.current);
+    setStatus(value);
+    updateParams({ search: search.trim(), status: value });
   }
 
   return (
@@ -65,7 +110,7 @@ export function CompanyFilters({
           <Input
             id="company-search"
             type="search"
-            defaultValue={defaultSearch}
+            value={search}
             onChange={(event) => handleSearchChange(event.target.value)}
             placeholder="Pesquisar por nome ou CNPJ"
             className="h-9 bg-card pl-9"
@@ -85,15 +130,15 @@ export function CompanyFilters({
         <div className="relative mt-1">
           <select
             id="company-status"
-            defaultValue={defaultStatus}
-            onChange={(event) =>
-              updateParam("status", event.target.value === "all" ? "" : event.target.value)
-            }
+            value={status}
+            onChange={(event) => handleStatusChange(event.target.value)}
             className="h-9 w-full cursor-pointer appearance-none rounded-lg border border-input bg-card pr-9 pl-3 text-sm text-gray-800 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <option value="all">Todos os status</option>
-            <option value="active">Ativa</option>
-            <option value="inactive">Inativa</option>
+            {STATUS_OPTIONS.map(({ value, label }) => (
+              <option key={value} value={value} className="cursor-pointer">
+                {label}
+              </option>
+            ))}
           </select>
           <ChevronDown
             aria-hidden
