@@ -19,13 +19,17 @@ type GetCompaniesResult = {
   totalPages: number;
 };
 
+function normalize(value: string) {
+  return value.trim().toLowerCase();
+}
+
 // temporario: substituir pela chamada à API (busca e paginação no backend)
 export async function getCompanies({
   search,
   status,
   page,
 }: GetCompaniesParams): Promise<GetCompaniesResult> {
-  const term = search.trim().toLowerCase();
+  const term = normalize(search);
   const digits = onlyDigits(term);
 
   const filtered = MOCK_COMPANIES.filter((company) => {
@@ -33,20 +37,26 @@ export async function getCompanies({
 
     const matchesSearch =
       term === "" ||
-      company.legalName.toLowerCase().includes(term) ||
-      company.tradeName.toLowerCase().includes(term) ||
-      (digits !== "" && company.cnpj.includes(digits));
+      normalize(company.legalName).includes(term) ||
+      normalize(company.tradeName).includes(term) ||
+      (digits !== "" && onlyDigits(company.cnpj).includes(digits));
 
     return matchesStatus && matchesSearch;
   });
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / COMPANIES_PAGE_SIZE));
-  const currentPage = Math.min(Math.max(Math.floor(page), 1), totalPages);
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / COMPANIES_PAGE_SIZE));
+
+  // NaN e Infinity caem na primeira página
+  const requestedPage = Number.isFinite(page) ? Math.floor(page) : 1;
+  const currentPage = Math.min(Math.max(requestedPage, 1), totalPages);
+
   const start = (currentPage - 1) * COMPANIES_PAGE_SIZE;
+  const end = start + COMPANIES_PAGE_SIZE;
 
   return {
-    items: filtered.slice(start, start + COMPANIES_PAGE_SIZE),
-    total: filtered.length,
+    items: filtered.slice(start, end),
+    total,
     page: currentPage,
     totalPages,
   };
