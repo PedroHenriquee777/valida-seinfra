@@ -76,10 +76,9 @@ export default async function CompaniesPage({
         <CompanyFilters defaultSearch={search} defaultStatus={status} total={total} />
       </section>
 
-      <section className="mt-4">
-        <h2 className="mb-3 text-base font-bold text-gray-800">Lista de empresas</h2>
+      <div className="mt-4">
         <CompaniesTable items={items} />
-      </section>
+      </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-gray-800">
