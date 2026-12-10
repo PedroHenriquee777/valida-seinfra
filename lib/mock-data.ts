@@ -1,3 +1,4 @@
+import type { Company } from "@/types/company";
 import type { DashboardStat, PendingAnalysis } from "@/types/dashboard";
 
 // temporario: substituir pelos dados da API
@@ -31,4 +32,20 @@ export const MOCK_PENDING_ANALYSES: PendingAnalysis[] = [
         company:"Construtora Gama",
         sentAt:"2024-05-20",
     },
+];
+
+// temporario: substituir pelos dados da API
+export const MOCK_COMPANIES: Company[] = [
+  { id: "1", legalName: "Construtora Alfa Ltda", tradeName: "Construtora Alfa", cnpj: "12345678000190", worksCount: 4, status: "active" },
+  { id: "2", legalName: "Edificações Bravo S.A.", tradeName: "Bravo Engenharia", cnpj: "23456789000111", worksCount: 2, status: "active" },
+  { id: "3", legalName: "Construtora Charlie Ltda", tradeName: "Charlie Obras", cnpj: "34567890000122", worksCount: 7, status: "inactive" },
+  { id: "4", legalName: "Delta Empreendimentos Ltda", tradeName: "Delta Empreend.", cnpj: "45678901000133", worksCount: 1, status: "active" },
+  { id: "5", legalName: "Echo Construções Ltda", tradeName: "Echo Construções", cnpj: "12578658000190", worksCount: 0, status: "inactive" },
+  { id: "6", legalName: "Foxtrot Engenharia Ltda", tradeName: "Foxtrot", cnpj: "56789012000144", worksCount: 3, status: "active" },
+  { id: "7", legalName: "Golf Pavimentações S.A.", tradeName: "Golf Pavimentos", cnpj: "67890123000155", worksCount: 5, status: "active" },
+  { id: "8", legalName: "Hotel Infraestrutura Ltda", tradeName: "Hotel Infra", cnpj: "78901234000166", worksCount: 0, status: "inactive" },
+  { id: "9", legalName: "India Saneamento Ltda", tradeName: "India Saneamento", cnpj: "89012345000177", worksCount: 6, status: "active" },
+  { id: "10", legalName: "Juliet Obras Civis Ltda", tradeName: "Juliet Obras", cnpj: "90123456000188", worksCount: 2, status: "active" },
+  { id: "11", legalName: "Kilo Edificações S.A.", tradeName: "Kilo Edificações", cnpj: "01234567000199", worksCount: 1, status: "inactive" },
+  { id: "12", legalName: "Lima Construtora Ltda", tradeName: "Lima Construtora", cnpj: "11223344000155", worksCount: 8, status: "active" },
 ];
