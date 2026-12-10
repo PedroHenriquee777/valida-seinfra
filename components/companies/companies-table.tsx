@@ -76,7 +76,10 @@ export function CompaniesTable({ items }: CompaniesTableProps) {
                     className="border-row-divider hover:bg-table-header/50"
                   >
                     <TableCell
-                      className={cn(CELL_CLASS, "font-bold break-words text-primary")}
+                      className={cn(
+                        CELL_CLASS,
+                        "cursor-pointer font-bold break-words text-primary",
+                      )}
                     >
                       {company.legalName}
                     </TableCell>
@@ -105,7 +108,7 @@ export function CompaniesTable({ items }: CompaniesTableProps) {
                 className="rounded-lg border border-card-border bg-card p-4"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <p className="min-w-0 font-bold break-words text-primary">
+                  <p className="min-w-0 cursor-pointer font-bold break-words text-primary">
                     {company.legalName}
                   </p>
                   <CompanyStatusBadge status={company.status} />
