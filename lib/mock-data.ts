@@ -1,5 +1,7 @@
 import type { Company } from "@/types/company";
 import type { DashboardStat, PendingAnalysis } from "@/types/dashboard";
+import type { Work } from "@/types/work";
+
 
 // temporario: substituir pelos dados da API
 export const MOCK_STATS: DashboardStat[] = [
@@ -48,4 +50,16 @@ export const MOCK_COMPANIES: Company[] = [
   { id: "10", legalName: "Juliet Obras Civis Ltda", tradeName: "Juliet Obras", cnpj: "90123456000188", worksCount: 2, status: "active" },
   { id: "11", legalName: "Kilo Edificações S.A.", tradeName: "Kilo Edificações", cnpj: "01234567000199", worksCount: 1, status: "inactive" },
   { id: "12", legalName: "Lima Construtora Ltda", tradeName: "Lima Construtora", cnpj: "11223344000155", worksCount: 8, status: "active" },
+];
+
+// temporario: substituir pelos dados da API
+export const MOCK_WORKS: Work[] = [
+  { id: "1", code: "OBR-2026-042", title: "Reforma Central", company: { id: "1", name: "Construtora ABC" }, status: "completed", createdAt: "2026-09-09" },
+  { id: "2", code: "OBR-2026-038", title: "Escola João XXIII", company: { id: "2", name: "Construtora Alfa" }, status: "in_progress", createdAt: "2026-08-20" },
+  { id: "3", code: "OBR-2026-031", title: "Pavimentação Rua A", company: { id: "3", name: "Construtora Beta" }, status: "in_progress", createdAt: "2026-07-15" },
+  { id: "4", code: "OBR-2026-027", title: "Construção UBS", company: { id: "4", name: "Construtora Gama" }, status: "in_progress", createdAt: "2026-06-30" },
+  { id: "5", code: "OBR-2026-019", title: "Ponte do rio seco", company: { id: "1", name: "Construtora ABC" }, status: "paused", createdAt: "2026-05-12" },
+  { id: "6", code: "OBR-2026-015", title: "Praça da Matriz", company: { id: "2", name: "Construtora Alfa" }, status: "completed", createdAt: "2026-04-03" },
+  { id: "7", code: "OBR-2026-011", title: "Drenagem Bairro Sul", company: { id: "3", name: "Construtora Beta" }, status: "paused", createdAt: "2026-03-18" },
+  { id: "8", code: "OBR-2026-007", title: "Creche Municipal", company: { id: "4", name: "Construtora Gama" }, status: "in_progress", createdAt: "2026-02-09" },
 ];
