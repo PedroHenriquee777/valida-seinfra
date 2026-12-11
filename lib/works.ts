@@ -1,3 +1,4 @@
+import { normalizeText } from "@/lib/formatters";
 import { MOCK_WORKS } from "@/lib/mock-data";
 import type { Work, WorkCompany } from "@/types/work";
 
@@ -17,10 +18,6 @@ type GetWorksResult = {
     totalPages: number;
 };
 
-function normalize(value: string) {
-    return value.trim().toLocaleLowerCase();
-}
-
 //temporario: substituir pela chamada à API (busca e paginação no backend)
 export async function getWorks({
     company, 
@@ -28,7 +25,7 @@ export async function getWorks({
     search,
     page,
 }: GetWorksParams): Promise<GetWorksResult> {
-  const term = normalize(search);
+  const term = normalizeText(search);
 
   const filtered = MOCK_WORKS.filter((work) => {
     const matchesCompany = company === "all" || work.company.id === company;
@@ -36,9 +33,9 @@ export async function getWorks({
 
     const matchesSearch =
       term === "" ||
-      normalize(work.code).includes(term) ||
-      normalize(work.title).includes(term) ||
-      normalize(work.company.name).includes(term);
+      normalizeText(work.code).includes(term) ||
+      normalizeText(work.title).includes(term) ||
+      normalizeText(work.company.name).includes(term);
 
     return matchesCompany && matchesDate && matchesSearch;
   });
