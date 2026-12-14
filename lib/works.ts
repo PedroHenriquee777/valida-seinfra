@@ -1,6 +1,7 @@
 import { normalizeText } from "@/lib/formatters";
 import { MOCK_WORKS } from "@/lib/mock-data";
 import type { Work } from "@/types/work";
+import type { MeasurementWork } from "@/types/measurement";
 
 export const WORKS_PAGE_SIZE = 5;
 
@@ -56,4 +57,9 @@ export async function getWorks({
     page: currentPage,
     totalPages,
   };
+}
+
+// temporario: substituir pela lista de obras da API
+export async function getWorkOptions(): Promise<MeasurementWork[]> {
+  return MOCK_WORKS.map(({ id, title }) => ({ id, title}));
 }
