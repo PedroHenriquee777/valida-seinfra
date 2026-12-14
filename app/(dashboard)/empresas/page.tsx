@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { CompaniesTable } from "@/components/companies/companies-table";
 import { CompanyFilters } from "@/components/companies/company-filters";
+import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { Pagination } from "@/components/shared/pagination";
 import { Button } from "@/components/ui/button";
 import { getCompanies, type CompanyStatusFilter } from "@/lib/companies";
+import { firstValue, type SearchParams } from "@/lib/search-params";
 
 export const metadata: Metadata = {
   title: "Empresas | ValidaSEINFRA",
 };
-
-type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
-
-function firstValue(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value;
-}
 
 function parseStatus(value: string | undefined): CompanyStatusFilter {
   return value === "active" || value === "inactive" ? value : "all";
@@ -51,15 +46,7 @@ export default async function CompaniesPage({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <nav aria-label="Você está aqui" className="flex items-center gap-1 text-xs">
-              <Link href="/inicio" className="font-semibold text-gray-800 hover:underline">
-                Início
-              </Link>
-              <span aria-hidden className="text-muted-foreground">&gt;</span>
-              <span aria-current="page" className="text-blue-600 underline">
-                Empresas
-              </span>
-            </nav>
+            <Breadcrumb current="Empresas" />
 
             <h1 className="mt-1 text-2xl font-bold text-primary">Empresas</h1>
           </div>

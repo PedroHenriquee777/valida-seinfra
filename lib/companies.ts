@@ -1,6 +1,7 @@
-import { onlyDigits } from "@/lib/formatters";
+import { normalizeText, onlyDigits } from "@/lib/formatters";
 import { MOCK_COMPANIES } from "@/lib/mock-data";
 import type { Company, CompanyStatus } from "@/types/company";
+import type { WorkCompany } from "@/types/work";
 
 export const COMPANIES_PAGE_SIZE = 5;
 
@@ -19,17 +20,13 @@ type GetCompaniesResult = {
   totalPages: number;
 };
 
-function normalize(value: string) {
-  return value.trim().toLowerCase();
-}
-
 // temporario: substituir pela chamada à API (busca e paginação no backend)
 export async function getCompanies({
   search,
   status,
   page,
 }: GetCompaniesParams): Promise<GetCompaniesResult> {
-  const term = normalize(search);
+  const term = normalizeText(search);
   const digits = onlyDigits(term);
 
   const filtered = MOCK_COMPANIES.filter((company) => {
@@ -37,8 +34,8 @@ export async function getCompanies({
 
     const matchesSearch =
       term === "" ||
-      normalize(company.legalName).includes(term) ||
-      normalize(company.tradeName).includes(term) ||
+      normalizeText(company.legalName).includes(term) ||
+      normalizeText(company.tradeName).includes(term) ||
       (digits !== "" && onlyDigits(company.cnpj).includes(digits));
 
     return matchesStatus && matchesSearch;
@@ -60,4 +57,9 @@ export async function getCompanies({
     page: currentPage,
     totalPages,
   };
+}
+
+// temporario: substituir pelo endpoint de empresas da API
+export async function getCompanyOptions(): Promise<WorkCompany[]> {
+  return MOCK_COMPANIES.map(({ id, tradeName}) => ({ id, name: tradeName}));
 }

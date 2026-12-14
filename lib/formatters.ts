@@ -2,6 +2,11 @@ export function onlyDigits(value: string): string {
   return value.replace(/\D/g, "");
 }
 
+// padroniza textos para comparação em buscas (sem espaços extras e sem diferença de caixa)
+export function normalizeText(value: string): string {
+  return value.trim().toLowerCase();
+}
+
 export function formatCnpj(value: string): string {
   return onlyDigits(value)
     .slice(0, 14)
