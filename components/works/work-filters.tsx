@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronDown, Search } from "lucide-react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useOptimistic, useRef, useState, useTransition } from "react";
 
 import { Input } from "@/components/ui/input";
 import type { WorkCompany } from "@/types/work";
@@ -21,74 +21,51 @@ type WorkFiltersProps = {
   defaultValues: WorkFilterValues;
 };
 
-function hasChanged(a: WorkFilterValues, b: WorkFilterValues) {
-  return a.company !== b.company || a.date !== b.date || a.search !== b.search;
-}
-
-function setOrDelete(params: URLSearchParams, key: string, value: string) {
-  if (value) {
-    params.set(key, value);
-  } else {
-    params.delete(key);
-  }
-}
-
 export function WorkFilters({ companies, defaultValues }: WorkFiltersProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const [, startTransition] = useTransition();
+  // mostra a escolha na hora e volta a seguir a URL quando a navegação termina
+  const [values, setOptimisticValues] = useOptimistic(defaultValues);
+  const [initialSearch] = useState(defaultValues.search);
+  const searchRef = useRef<HTMLInputElement>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  const [values, setValues] = useState(defaultValues);
-  const [prevDefaultValues, setPrevDefaultValues] = useState(defaultValues);
-
-  // sincroniza com a URL quando ela muda por fora (voltar, link, limpar filtros)
-  if (hasChanged(defaultValues, prevDefaultValues)) {
-    setPrevDefaultValues(defaultValues);
-    setValues((current) => ({
-      ...defaultValues,
-      // não sobrescreve o que está sendo digitado (ex.: espaço no fim)
-      search:
-        defaultValues.search === current.search.trim()
-          ? current.search
-          : defaultValues.search,
-    }));
-  }
 
   useEffect(() => () => clearTimeout(timeoutRef.current), []);
 
-  function updateParams({ company, date, search }: WorkFilterValues) {
-    const params = new URLSearchParams(searchParams.toString());
+  // acompanha a URL (voltar, link) sem mexer no campo durante a digitação
+  useEffect(() => {
+    const input = searchRef.current;
 
-    setOrDelete(params, "company", company === ALL_COMPANIES ? "" : company);
-    setOrDelete(params, "date", date);
-    setOrDelete(params, "search", search);
+    if (input && input !== document.activeElement) {
+      input.value = defaultValues.search;
+    }
+  }, [defaultValues.search]);
 
-    // qualquer mudança de filtro volta para a primeira página
-    params.delete("page");
+  function applyFilters(changes: Partial<WorkFilterValues> = {}) {
+    // cancela a busca pendente: o texto atual já vai junto nesta navegação
+    clearTimeout(timeoutRef.current);
+
+    const next = { ...values, search: searchRef.current?.value ?? "", ...changes };
+    const search = next.search.trim();
+
+    // "page" fica de fora para voltar à primeira página
+    const params = new URLSearchParams();
+    if (next.company !== ALL_COMPANIES) params.set("company", next.company);
+    if (next.date) params.set("date", next.date);
+    if (search) params.set("search", search);
 
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname);
+
+    startTransition(() => {
+      setOptimisticValues(next);
+      router.replace(query ? `${pathname}?${query}` : pathname);
+    });
   }
 
-  function handleSearchChange(value: string) {
-    const next = { ...values, search: value };
-    setValues(next);
-
+  function handleSearchChange() {
     clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(
-      () => updateParams({ ...next, search: value.trim() }),
-      SEARCH_DEBOUNCE_MS,
-    );
-  }
-
-  function handleImmediateChange(field: "company" | "date", value: string) {
-    const next = { ...values, [field]: value };
-
-    // cancela a busca pendente e aplica tudo de uma vez, sem sobrescrever os outros filtros
-    clearTimeout(timeoutRef.current);
-    setValues(next);
-    updateParams({ ...next, search: next.search.trim() });
+    timeoutRef.current = setTimeout(() => applyFilters(), SEARCH_DEBOUNCE_MS);
   }
 
   return (
@@ -102,7 +79,7 @@ export function WorkFilters({ companies, defaultValues }: WorkFiltersProps) {
           <select
             id="work-company"
             value={values.company}
-            onChange={(event) => handleImmediateChange("company", event.target.value)}
+            onChange={(event) => applyFilters({ company: event.target.value })}
             className="h-9 w-full cursor-pointer appearance-none rounded-lg border border-input bg-card pr-9 pl-3 text-sm text-gray-800 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <option value={ALL_COMPANIES}>Todas as empresas</option>
@@ -128,7 +105,7 @@ export function WorkFilters({ companies, defaultValues }: WorkFiltersProps) {
           id="work-date"
           type="date"
           value={values.date}
-          onChange={(event) => handleImmediateChange("date", event.target.value)}
+          onChange={(event) => applyFilters({ date: event.target.value })}
           className="mt-1 h-9 cursor-pointer bg-card"
         />
       </div>
@@ -146,8 +123,9 @@ export function WorkFilters({ companies, defaultValues }: WorkFiltersProps) {
           <Input
             id="work-search"
             type="search"
-            value={values.search}
-            onChange={(event) => handleSearchChange(event.target.value)}
+            ref={searchRef}
+            defaultValue={initialSearch}
+            onChange={handleSearchChange}
             placeholder="Pesquisar..."
             className="h-9 bg-card pl-9"
           />
