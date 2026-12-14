@@ -1,7 +1,7 @@
 import type { Company } from "@/types/company";
 import type { DashboardStat, PendingAnalysis } from "@/types/dashboard";
 import type { Work } from "@/types/work";
-
+import type { Measurement } from "@/types/measurement";
 
 // temporario: substituir pelos dados da API
 export const MOCK_STATS: DashboardStat[] = [
@@ -62,4 +62,16 @@ export const MOCK_WORKS: Work[] = [
   { id: "6", code: "OBR-2026-015", title: "Praça da Matriz", company: { id: "2", name: "Bravo Engenharia" }, status: "completed", createdAt: "2026-04-03" },
   { id: "7", code: "OBR-2026-011", title: "Drenagem Bairro Sul", company: { id: "3", name: "Charlie Obras" }, status: "paused", createdAt: "2026-03-18" },
   { id: "8", code: "OBR-2026-007", title: "Creche Municipal", company: { id: "4", name: "Delta Empreend." }, status: "in_progress", createdAt: "2026-02-09" },
+];
+
+// temporario: substituir pelos dados da API
+export const MOCK_MEASUREMENTS: Measurement[] = [
+  { id: "1", number: 2, work: { id: "1", title: "Reforma Central" }, date: "2026-09-09", accumulatedValue: 320000 },
+  { id: "2", number: 1, work: { id: "2", title: "Escola João XXIII" }, date: "2026-09-09", accumulatedValue: 270000 },
+  { id: "3", number: 3, work: { id: "3", title: "Pavimentação Rua A" }, date: "2026-09-09", accumulatedValue: 230000 },
+  { id: "4", number: 2, work: { id: "4", title: "Construção UBS" }, date: "2026-09-09", accumulatedValue: 450000 },
+  { id: "5", number: 1, work: { id: "5", title: "Ponte do rio seco" }, date: "2026-09-09", accumulatedValue: 350000 },
+  { id: "6", number: 1, work: { id: "1", title: "Reforma Central" }, date: "2026-08-10", accumulatedValue: 150000 },
+  { id: "7", number: 2, work: { id: "3", title: "Pavimentação Rua A" }, date: "2026-08-10", accumulatedValue: 160000 },
+  { id: "8", number: 1, work: { id: "4", title: "Construção UBS" }, date: "2026-07-05", accumulatedValue: 200000 },
 ];
