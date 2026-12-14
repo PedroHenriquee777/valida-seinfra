@@ -1,6 +1,7 @@
 import { normalizeText, onlyDigits } from "@/lib/formatters";
 import { MOCK_COMPANIES } from "@/lib/mock-data";
 import type { Company, CompanyStatus } from "@/types/company";
+import type { WorkCompany } from "@/types/work";
 
 export const COMPANIES_PAGE_SIZE = 5;
 
@@ -56,4 +57,9 @@ export async function getCompanies({
     page: currentPage,
     totalPages,
   };
+}
+
+// temporario: substituir pelo endpoint de empresas da API
+export async function getCompanyOptions(): Promise<WorkCompany[]> {
+  return MOCK_COMPANIES.map(({ id, tradeName}) => ({ id, name: tradeName}));
 }

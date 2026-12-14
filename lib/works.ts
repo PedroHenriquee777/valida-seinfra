@@ -1,6 +1,6 @@
 import { normalizeText } from "@/lib/formatters";
 import { MOCK_WORKS } from "@/lib/mock-data";
-import type { Work, WorkCompany } from "@/types/work";
+import type { Work } from "@/types/work";
 
 export const WORKS_PAGE_SIZE = 5;
 
@@ -56,15 +56,4 @@ export async function getWorks({
     page: currentPage,
     totalPages,
   };
-}
-
-// temporario: substituir pela lista de empresas de API
-export async function getWorkCompanies(): Promise<WorkCompany[]> {
-    const companies = new Map<string, WorkCompany>();
-
-    for (const work of MOCK_WORKS) {
-        companies.set(work.company.id, work.company);
-    }
-
-    return Array.from(companies.values());
 }
