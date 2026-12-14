@@ -8,20 +8,20 @@ const STATUS_STYLE: Record<WorkStatus, { label: string; className: string }> = {
 };
 
 type WorkStatusBadgeProps = {
-    status: WorkStatus;
+  status: WorkStatus;
 };
 
 export function WorkStatusBadge({ status }: WorkStatusBadgeProps) {
-    const { label, className } = STATUS_STYLE[status];
+  const { label, className } = STATUS_STYLE[status];
 
-    return (
-        <span
-            className={cn(
-                "inline-block rounded-sm px-3 py-0.5 text-center text-sm    font-semibold whitespace-nowrap",
-                className,
-            )}
-        >
-            {label}
-        </span>
-    );
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center justify-center rounded-sm px-3 py-0.5 text-sm font-semibold whitespace-nowrap",
+        className,
+      )}
+    >
+      {label}
+    </span>
+  );
 }
