@@ -1,7 +1,7 @@
 import { Construction, Eye, FileText, Pencil } from "lucide-react";
 
 import { WorkStatusBadge } from "@/components/works/work-status-badge";
-import { Button } from "@/components/ui/button";
+import { RowActionButton } from "@/components/shared/row-action-button";
 import {
   Table,
   TableBody,
@@ -36,19 +36,14 @@ type WorkActionsProps = {
 function WorkActions({ work, className }: WorkActionsProps) {
   return (
     <div className={cn("flex items-center justify-end gap-2", className)}>
-      {ACTIONS.map(({ label, icon: Icon }) => (
-        <Button
+      {ACTIONS.map(({ label, icon }) => (
+        <RowActionButton
           key={label}
-          type="button"
-          variant="outline"
-          size="icon"
-          // TEMPORÁRIO: levar para as telas da obra quando elas existirem.
-          aria-label={`${label} obra ${work.code}`}
+          icon={icon}
           title={label}
-          className="h-8 w-11 cursor-pointer rounded-sm border-[1.5px] border-blue-600 bg-card text-blue-600 hover:bg-blue-600/10 hover:text-blue-600"
-        >
-          <Icon aria-hidden className="size-5" />
-        </Button>
+          label={`${label} obra ${work.code}`}
+          // TEMPORÁRIO: levar para as telas da obra quando elas existirem.
+        />
       ))}
     </div>
   );
