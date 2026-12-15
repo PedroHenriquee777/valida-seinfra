@@ -6,13 +6,16 @@ const VALUE_COLOR: Record<StatColor, string> = {
     purple: "text-purple-700",
     orange: "text-orange-400",
     green: "text-green-500",
+    red: "text-destructive",
 };
 
-type StatCardProps = Omit<DashboardStat, "id">;
+type StatCardProps = Omit<DashboardStat, "id"> & {
+    className?: string
+}
 
-export function StatCard({ value, label, color }: StatCardProps) {
+export function StatCard({ value, label, color, className}: StatCardProps) {
     return (
-        <div className="rounded-lg border border-card-border bg-card p-4">
+        <div className={cn("rounded-lg border border-card-border bg-card p-4", className)}>
             <p className={cn("text-4xl font-bold leading-none", VALUE_COLOR[color])}>
                 {value}
             </p>
