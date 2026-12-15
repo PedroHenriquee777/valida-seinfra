@@ -5,7 +5,7 @@ import { Pagination } from "@/components/shared/pagination";
 import { Button } from "@/components/ui/button";
 import { WorkFilters } from "@/components/works/work-filters";
 import { WorksTable } from "@/components/works/works-table";
-import { firstValue, type SearchParams } from "@/lib/search-params";
+import { firstValue, parseIsoDate, type SearchParams } from "@/lib/search-params";
 import { getCompanyOptions } from "@/lib/companies";
 import { getWorks } from "@/lib/works";
 import type { WorkCompany } from "@/types/work";
@@ -20,17 +20,6 @@ function parseCompany(value: string | undefined, companies: WorkCompany[]) {
   return value && companies.some(({ id }) => id === value) ? value : ALL_COMPANIES;
 }
 
-function parseDate(value: string | undefined) {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "";
-
-  const date = new Date(`${value}T00:00:00Z`);
-  // datas inexistentes são inválidas ou "transbordam" para outro dia (ex.: 2026-02-30)
-  const isRealDate =
-    !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
-
-  return isRealDate ? value : "";
-}
-
 export default async function WorksPage({
   searchParams,
 }: {
@@ -40,7 +29,7 @@ export default async function WorksPage({
   const companies = await getCompanyOptions();
 
   const company = parseCompany(firstValue(params.company), companies);
-  const date = parseDate(firstValue(params.date));
+  const date = parseIsoDate(firstValue(params.date));
   const search = firstValue(params.search)?.trim() ?? "";
   const requestedPage = Number(firstValue(params.page)) || 1;
 
