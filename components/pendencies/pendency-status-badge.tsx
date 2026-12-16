@@ -2,7 +2,7 @@ import { PENDENCY_STATUS_LABEL } from "@/lib/pendencies";
 import { cn } from "@/lib/utils";
 import type { PendencyStatus } from "@/types/pendency";
 
-const STATUS_CLASS: Record <PendencyStatus, string> = {
+const STATUS_CLASS: Record<PendencyStatus, string> = {
     approved: "bg-success text-success-foreground",
     in_review: "bg-info text-info-foreground",
     rejected: "bg-danger text-danger-foreground",
