@@ -71,7 +71,7 @@ export default async function PendenciesPage({
 
       <section
         aria-label="Resumo das pendências"
-        className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+        className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5"
       >
         {STAT_CARDS.map(({ status: cardStatus, label, color }) => (
           <StatCard
@@ -79,7 +79,7 @@ export default async function PendenciesPage({
             value={stats[cardStatus]}
             label={label}
             color={color}
-            className="text-center"
+            className="text-center last:col-span-2 lg:last:col-span-1"
           />
         ))}
       </section>
