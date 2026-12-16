@@ -4,6 +4,7 @@ import { ChevronDown, Search } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { CollapsibleFilters } from "@/components/shared/collapsible-filters";
 import { Input } from "@/components/ui/input";
 import type { CompanyStatusFilter } from "@/lib/companies";
 
@@ -122,30 +123,32 @@ export function CompanyFilters({
         </p>
       </div>
 
-      <div>
-        <label htmlFor="company-status" className="text-base font-semibold text-gray-800">
-          Status
-        </label>
+      <CollapsibleFilters buttonClassName="sm:col-span-2">
+        <div>
+          <label htmlFor="company-status" className="text-base font-semibold text-gray-800">
+            Status
+          </label>
 
-        <div className="relative mt-1">
-          <select
-            id="company-status"
-            value={status}
-            onChange={(event) => handleStatusChange(event.target.value)}
-            className="h-9 w-full cursor-pointer appearance-none rounded-lg border border-input bg-card pr-9 pl-3 text-sm text-gray-800 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            {STATUS_OPTIONS.map(({ value, label }) => (
-              <option key={value} value={value} className="cursor-pointer">
-                {label}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
-          />
+          <div className="relative mt-1">
+            <select
+              id="company-status"
+              value={status}
+              onChange={(event) => handleStatusChange(event.target.value)}
+              className="h-9 w-full cursor-pointer appearance-none rounded-lg border border-input bg-card pr-9 pl-3 text-sm text-gray-800 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              {STATUS_OPTIONS.map(({ value, label }) => (
+                <option key={value} value={value} className="cursor-pointer">
+                  {label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+            />
+          </div>
         </div>
-      </div>
+      </CollapsibleFilters>
     </div>
   );
 }
