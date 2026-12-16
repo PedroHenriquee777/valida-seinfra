@@ -2,6 +2,7 @@ import type { Company } from "@/types/company";
 import type { DashboardStat, PendingAnalysis } from "@/types/dashboard";
 import type { Work } from "@/types/work";
 import type { Measurement } from "@/types/measurement";
+import type { Pendency } from "@/types/pendency";
 
 // temporario: substituir pelos dados da API
 export const MOCK_STATS: DashboardStat[] = [
@@ -74,4 +75,20 @@ export const MOCK_MEASUREMENTS: Measurement[] = [
   { id: "6", number: 1, work: { id: "1", title: "Reforma Central" }, date: "2026-08-10", accumulatedValue: 150000 },
   { id: "7", number: 2, work: { id: "3", title: "Pavimentação Rua A" }, date: "2026-08-10", accumulatedValue: 160000 },
   { id: "8", number: 1, work: { id: "4", title: "Construção UBS" }, date: "2026-07-05", accumulatedValue: 200000 },
+];
+
+// temporario: substituir pelos dados da API
+export const MOCK_PENDENCIES: Pendency[] = [
+  { id: "1", process: "OBR-2024-014", department: "Financeiro", assignee: "Clark", reason: "Certidão vencida", date: "2026-10-22", status: "approved" },
+  { id: "2", process: "OBR-2024-014", department: "Financeiro", assignee: "Clark", reason: "Certidão vencida", date: "2026-10-22", status: "in_review" },
+  { id: "3", process: "OBR-2024-015", department: "Jurídico", assignee: "Bruce", reason: "Assinatura ausente", date: "2026-10-21", status: "rejected" },
+  { id: "4", process: "OBR-2024-016", department: "Engenharia", assignee: "Diana", reason: "Medição divergente", date: "2026-10-20", status: "awaiting_correction" },
+  { id: "5", process: "OBR-2024-017", department: "Fiscal", assignee: "Barry", reason: "Nota fiscal pendente", date: "2026-10-20", status: "new_version_sent" },
+  { id: "6", process: "OBR-2024-018", department: "Financeiro", assignee: "Clark", reason: "Documento ilegível", date: "2026-10-19", status: "approved" },
+  { id: "7", process: "OBR-2024-019", department: "Jurídico", assignee: "Bruce", reason: "Certidão vencida", date: "2026-10-18", status: "in_review" },
+  { id: "8", process: "OBR-2024-020", department: "Engenharia", assignee: "Diana", reason: "Assinatura ausente", date: "2026-10-17", status: "awaiting_correction" },
+  { id: "9", process: "OBR-2024-021", department: "Fiscal", assignee: "Barry", reason: "Medição divergente", date: "2026-10-16", status: "rejected" },
+  { id: "10", process: "OBR-2024-022", department: "Financeiro", assignee: "Clark", reason: "Nota fiscal pendente", date: "2026-10-15", status: "new_version_sent" },
+  { id: "11", process: "OBR-2024-023", department: "Engenharia", assignee: "Diana", reason: "Documento ilegível", date: "2026-10-14", status: "in_review" },
+  { id: "12", process: "OBR-2024-024", department: "Jurídico", assignee: "Bruce", reason: "Certidão vencida", date: "2026-10-13", status: "approved" },
 ];

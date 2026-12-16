@@ -1,4 +1,4 @@
-export type StatColor = "blue" | "purple" | "orange" | "green";
+export type StatColor = "blue" | "purple" | "orange" | "green" | "red";
 
 export type DashboardStat = {
     id: string;
