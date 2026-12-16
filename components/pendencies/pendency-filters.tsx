@@ -2,6 +2,7 @@ import { ChevronDown, Search } from "lucide-react";
 import Form from "next/form";
 import Link from "next/link";
 
+import { CollapsibleFilters } from "@/components/shared/collapsible-filters";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { PENDENCY_STATUS_LABEL, PENDENCY_STATUSES } from "@/lib/pendencies";
@@ -62,81 +63,83 @@ export function PendencyFilters({ departments, defaultValues }: PendencyFilterPr
                 </div>
             </div>
 
-            <div>
-                <label htmlFor="pendency-department" className={LABEL_CLASS}>
-                    Setor
-                </label>
+            <CollapsibleFilters buttonClassName="sm:col-span-2">
+                <div>
+                    <label htmlFor="pendency-department" className={LABEL_CLASS}>
+                        Setor
+                    </label>
 
-                <div className="relative mt-1">
-                    <select
-                        id="pendency-department"
-                        name="department"
-                        defaultValue={department}
-                        className={SELECT_CLASS}
-                    >
-                        <option value="">Todos</option>
-                        {departments.map((name) => (
-                            <option key={name} value={name}>
-                                {name}
-                            </option>
-                        ))}
-                    </select>
-                    <SelectArrow />
+                    <div className="relative mt-1">
+                        <select
+                            id="pendency-department"
+                            name="department"
+                            defaultValue={department}
+                            className={SELECT_CLASS}
+                        >
+                            <option value="">Todos</option>
+                            {departments.map((name) => (
+                                <option key={name} value={name}>
+                                    {name}
+                                </option>
+                            ))}
+                        </select>
+                        <SelectArrow />
+                    </div>
                 </div>
-            </div>
 
-            <div>
-                <label htmlFor="pendency-status" className={LABEL_CLASS}>
-                    Status
-                </label>
+                <div>
+                    <label htmlFor="pendency-status" className={LABEL_CLASS}>
+                        Status
+                    </label>
 
-                <div className="relative mt-1">
-                    <select
-                        id="pendency-status"
-                        name="status"
-                        defaultValue={status}
-                        className={SELECT_CLASS}
-                    >
-                        <option value="">Todos</option>
-                        {PENDENCY_STATUSES.map((value) => (
-                            <option key={value} value={value}>
-                                {PENDENCY_STATUS_LABEL[value]}
-                            </option>
-                        ))}
-                    </select>
-                    <SelectArrow />
+                    <div className="relative mt-1">
+                        <select
+                            id="pendency-status"
+                            name="status"
+                            defaultValue={status}
+                            className={SELECT_CLASS}
+                        >
+                            <option value="">Todos</option>
+                            {PENDENCY_STATUSES.map((value) => (
+                                <option key={value} value={value}>
+                                    {PENDENCY_STATUS_LABEL[value]}
+                                </option>
+                            ))}
+                        </select>
+                        <SelectArrow />
+                    </div>
                 </div>
-            </div>
 
-            <div>
-                <label htmlFor="pendency-date" className={LABEL_CLASS}>
-                    Data
-                </label>
+                <div>
+                    <label htmlFor="pendency-date" className={LABEL_CLASS}>
+                        Data
+                    </label>
 
-                <Input
-                    id="pendency-date"
-                    name="date"
-                    type="date"
-                    defaultValue={date}
-                    className="mt-1 h-9 cursor-pointer bg-card"
-                />
-            </div>
+                    <Input
+                        id="pendency-date"
+                        name="date"
+                        type="date"
+                        defaultValue={date}
+                        className="mt-1 h-9 cursor-pointer bg-card"
+                    />
+                </div>
 
-            <div className="flex gap-2 sm:col-span-2 lg:col-span-4">
-                <Button
-                    type="submit"
-                    className="h-9 cursor-pointer rounded-sm bg-blue-600 px-6 text-sm text-white hover:bg-blue-600/90"
-                >
-                    Buscar
-                </Button>
+                <div className="flex gap-2 sm:col-span-2 lg:col-span-4">
+                    <Button
+                        type="submit"
+                        className="h-9 cursor-pointer rounded-sm bg-blue-600 px-6 text-sm text-white hover:bg-blue-600/90"
+                    >
+                        Buscar
+                    </Button>
 
-                <Link
-                    href="/pendencias"
-                    className="inline-flex h-9 cursor-pointer items-center justify-center rounded-sm border border-input bg-card px-4 text-sm text-gray-800 hover:bg-table-header"
-                >
-                    Limpar Filtros
-                </Link>
-            </div>
+                    <Link
+                        href="/pendencias"
+                        className="inline-flex h-9 cursor-pointer items-center justify-center rounded-sm border border-input bg-card px-4 text-sm text-gray-800 hover:bg-table-header"
+                    >
+                        Limpar Filtros
+                    </Link>
+                </div>
+            </CollapsibleFilters>
         </Form>
     );
 }
