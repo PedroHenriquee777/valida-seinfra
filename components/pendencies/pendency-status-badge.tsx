@@ -18,7 +18,7 @@ export function PendencyStatusBadge({ status }: PendencyStatusBadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center rounded-sm px-3 py-0.5 text-sm font-semibold whitespace-nowrap",
+        "inline-flex h-7 w-28 items-center justify-center rounded-sm text-sm font-semibold whitespace-nowrap",
         STATUS_CLASS[status],
       )}
     >
