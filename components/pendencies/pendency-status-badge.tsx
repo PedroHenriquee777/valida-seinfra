@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import type { PendencyStatus } from "@/types/pendency";
 
 const STATUS_CLASS: Record <PendencyStatus, string> = {
-    approved: "bg-sucess text-sucess-foreground",
+    approved: "bg-success text-sucess-foreground",
     in_review: "bg-info text-info-foreground",
     rejected: "bg-danger text-danger-foreground",
     awaiting_correction: "bg-warning text-warning-foreground",
