@@ -3,6 +3,9 @@ import type { DashboardStat, PendingAnalysis } from "@/types/dashboard";
 import type { Work } from "@/types/work";
 import type { Measurement } from "@/types/measurement";
 import type { Pendency } from "@/types/pendency";
+import type { UserRecord } from "@/types/user";
+
+
 
 // temporario: substituir pelos dados da API
 export const MOCK_STATS: DashboardStat[] = [
@@ -91,4 +94,20 @@ export const MOCK_PENDENCIES: Pendency[] = [
   { id: "10", process: "OBR-2024-022", department: "Financeiro", assignee: "Clark", reason: "Nota fiscal pendente", date: "2026-10-15", status: "new_version_sent" },
   { id: "11", process: "OBR-2024-023", department: "Engenharia", assignee: "Diana", reason: "Documento ilegível", date: "2026-10-14", status: "in_review" },
   { id: "12", process: "OBR-2024-024", department: "Jurídico", assignee: "Bruce", reason: "Certidão vencida", date: "2026-10-13", status: "approved" },
+];
+
+// temporario: substituir pelos dados da API
+export const MOCK_USERS: UserRecord[] = [
+  { id: "1", name: "Clark da Silva Ferreira", department: "Financeiro", role: "admin", status: "active", lastAccessAt: "2026-09-08" },
+  { id: "2", name: "Maria Oliveira Souza", department: "Jurídico", role: "analyst", status: "active", lastAccessAt: "2026-09-07" },
+  { id: "3", name: "Carlos Mendes Pereira", department: "Engenharia", role: "inspector", status: "inactive", lastAccessAt: "2026-09-05" },
+  { id: "4", name: "Ana Costa Alves", department: "Fiscal", role: "analyst", status: "active", lastAccessAt: "2026-09-09" },
+  { id: "5", name: "João Silva Pereira", department: "Engenharia", role: "supervisor", status: "inactive", lastAccessAt: "2026-09-06" },
+  { id: "6", name: "Paulo Chaves", department: "Financeiro", role: "admin", status: "active", lastAccessAt: "2026-09-09" },
+  { id: "7", name: "Beatriz Lima Rocha", department: "Jurídico", role: "analyst", status: "active", lastAccessAt: "2026-09-04" },
+  { id: "8", name: "Rafael Gomes Nunes", department: "Fiscal", role: "inspector", status: "active", lastAccessAt: "2026-09-03" },
+  { id: "9", name: "Juliana Martins Dias", department: "Financeiro", role: "supervisor", status: "active", lastAccessAt: "2026-09-02" },
+  { id: "10", name: "Lucas Ribeiro Castro", department: "Engenharia", role: "inspector", status: "inactive", lastAccessAt: "2026-08-28" },
+  { id: "11", name: "Fernanda Araújo Melo", department: "Jurídico", role: "admin", status: "active", lastAccessAt: "2026-09-01" },
+  { id: "12", name: "Gabriel Teixeira Lopes", department: "Fiscal", role: "analyst", status: "active", lastAccessAt: "2026-08-30" },
 ];
