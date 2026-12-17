@@ -1,6 +1,6 @@
 import { USER_STATUS_LABEL } from "@/lib/users";
 import { cn } from "@/lib/utils";
-import type { User, UserStatus } from "@/types/user";
+import type { UserStatus } from "@/types/user";
 
 const STATUS_CLASS: Record<UserStatus, string> = {
     active: "bg-success text-success-foreground",
