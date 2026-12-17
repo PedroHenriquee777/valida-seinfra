@@ -4,6 +4,7 @@ import { ChevronDown, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useOptimistic, useRef, useState, useTransition } from "react";
 
+import { CollapsibleFilters } from "@/components/shared/collapsible-filters";
 import { Input } from "@/components/ui/input";
 import type { WorkCompany } from "@/types/work";
 
@@ -70,47 +71,49 @@ export function WorkFilters({ companies, defaultValues }: WorkFiltersProps) {
 
   return (
     <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-[14rem_12rem_minmax(0,20rem)]">
-      <div>
-        <label htmlFor="work-company" className="text-base font-semibold text-gray-800">
-          Empresas
-        </label>
+      <CollapsibleFilters buttonClassName="sm:col-span-2">
+        <div>
+          <label htmlFor="work-company" className="text-base font-semibold text-gray-800">
+            Empresas
+          </label>
 
-        <div className="relative mt-1">
-          <select
-            id="work-company"
-            value={values.company}
-            onChange={(event) => applyFilters({ company: event.target.value })}
-            className="h-9 w-full cursor-pointer appearance-none rounded-lg border border-input bg-card pr-9 pl-3 text-sm text-gray-800 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <option value={ALL_COMPANIES}>Todas as empresas</option>
-            {companies.map(({ id, name }) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+          <div className="relative mt-1">
+            <select
+              id="work-company"
+              value={values.company}
+              onChange={(event) => applyFilters({ company: event.target.value })}
+              className="h-9 w-full cursor-pointer appearance-none rounded-lg border border-input bg-card pr-9 pl-3 text-sm text-gray-800 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              <option value={ALL_COMPANIES}>Todas as empresas</option>
+              {companies.map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="work-date" className="text-base font-semibold text-gray-800">
+            Data
+          </label>
+
+          <Input
+            id="work-date"
+            type="date"
+            value={values.date}
+            onChange={(event) => applyFilters({ date: event.target.value })}
+            className="mt-1 h-9 cursor-pointer bg-card"
           />
         </div>
-      </div>
+      </CollapsibleFilters>
 
-      <div>
-        <label htmlFor="work-date" className="text-base font-semibold text-gray-800">
-          Data
-        </label>
-
-        <Input
-          id="work-date"
-          type="date"
-          value={values.date}
-          onChange={(event) => applyFilters({ date: event.target.value })}
-          className="mt-1 h-9 cursor-pointer bg-card"
-        />
-      </div>
-
-      <div className="sm:col-span-2 lg:col-span-1">
+      <div className="order-first sm:col-span-2 md:order-none lg:col-span-1">
         <label htmlFor="work-search" className="text-base font-semibold text-gray-800">
           Pesquisa
         </label>
