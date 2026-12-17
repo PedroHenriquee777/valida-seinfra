@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 
 type CollapsibleFiltersProps = {
     children: ReactNode;
-    // posiciona o botão no layout de cada tela
     buttonClassName?: string;
 };
 
@@ -33,7 +32,6 @@ export function CollapsibleFilters({ children, buttonClassName }: CollapsibleFil
                 Filtros
             </Button>
 
-            {/* "contents" mantém os campos no layout da tela; no desktop ficam sempre visíveis */}
             <div id={panelId} className={cn(isOpen ? "contents" : "hidden", "md:contents")}>
                 {children}
             </div>
