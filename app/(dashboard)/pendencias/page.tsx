@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
-import { StatCard } from "@/components/dashboard/stat-card";
 import { PendenciesTable } from "@/components/pendencies/pendencies-table";
 import { PendencyFilters } from "@/components/pendencies/pendency-filters";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { Pagination } from "@/components/shared/pagination";
+import { StatsGrid } from "@/components/shared/stats-grid";
 import {
   getDepartmentOptions,
   getPendencies,
@@ -69,20 +69,15 @@ export default async function PendenciesPage({
         <h1 className="mt-1 text-2xl font-bold text-primary">Pendências</h1>
       </div>
 
-      <section
-        aria-label="Resumo das pendências"
-        className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5"
-      >
-        {STAT_CARDS.map(({ status: cardStatus, label, color }) => (
-          <StatCard
-            key={cardStatus}
-            value={stats[cardStatus]}
-            label={label}
-            color={color}
-            className="text-center last:col-span-2 lg:last:col-span-1"
-          />
-        ))}
-      </section>
+      <StatsGrid
+        label="Resumo das pendências"
+        stats={STAT_CARDS.map(({ status: cardStatus, label, color }) => ({
+          id: cardStatus,
+          value: stats[cardStatus],
+          label,
+          color,
+        }))}
+      />
 
       <section
         aria-label="Filtros"
