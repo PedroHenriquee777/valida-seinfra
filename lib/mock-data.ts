@@ -4,6 +4,7 @@ import type { Work } from "@/types/work";
 import type { Measurement } from "@/types/measurement";
 import type { Pendency } from "@/types/pendency";
 import type { UserRecord } from "@/types/user";
+import type { AuditRecord } from "@/types/audit";
 
 
 
@@ -110,4 +111,32 @@ export const MOCK_USERS: UserRecord[] = [
   { id: "10", name: "Lucas Ribeiro Castro", department: "Engenharia", role: "inspector", status: "inactive", lastAccessAt: "2026-08-28" },
   { id: "11", name: "Fernanda Araújo Melo", department: "Jurídico", role: "admin", status: "active", lastAccessAt: "2026-09-01" },
   { id: "12", name: "Gabriel Teixeira Lopes", department: "Fiscal", role: "analyst", status: "active", lastAccessAt: "2026-08-30" },
+];
+
+// data/hora (AAAA-MM-DDTHH:mm) de "N dias atrás", para o mock sempre cair no período filtrado
+function daysAgo(days: number, time: string): string {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+
+  const pad = (value: number) => String(value).padStart(2, "0");
+
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${time}`;
+}
+
+// temporario: substituir pelos dados da API
+export const MOCK_AUDIT_LOGS: AuditRecord[] = [
+  { id: "1", action: "approve_document", actor: "Paulo Chaves", process: "OBR-2026-042", company: "Construtora Alfa", occurredAt: daysAgo(0, "08:12") },
+  { id: "2", action: "send_document", actor: "Clark da Silva Ferreira", process: "OBR-2026-038", company: "Bravo Engenharia", occurredAt: daysAgo(0, "07:45") },
+  { id: "3", action: "reject_document", actor: "Maria Oliveira Souza", process: "OBR-2026-031", company: "Charlie Obras", occurredAt: daysAgo(1, "17:20") },
+  { id: "4", action: "register_measurement", actor: "Ana Costa Alves", process: "OBR-2026-027", company: "Delta Empreend.", occurredAt: daysAgo(1, "15:03") },
+  { id: "5", action: "login", actor: "Paulo Chaves", process: "-", company: "-", occurredAt: daysAgo(2, "09:30") },
+  { id: "6", action: "create_company", actor: "Fernanda Araújo Melo", process: "-", company: "Foxtrot", occurredAt: daysAgo(3, "14:10") },
+  { id: "7", action: "create_work", actor: "Rafael Gomes Nunes", process: "OBR-2026-043", company: "Golf Pavimentos", occurredAt: daysAgo(3, "11:48") },
+  { id: "8", action: "edit_user", actor: "Paulo Chaves", process: "-", company: "-", occurredAt: daysAgo(4, "16:25") },
+  { id: "9", action: "approve_document", actor: "Beatriz Lima Rocha", process: "OBR-2026-019", company: "Construtora Alfa", occurredAt: daysAgo(5, "10:02") },
+  { id: "10", action: "send_document", actor: "Juliana Martins Dias", process: "OBR-2026-015", company: "Bravo Engenharia", occurredAt: daysAgo(6, "13:37") },
+  { id: "11", action: "reject_document", actor: "Gabriel Teixeira Lopes", process: "OBR-2026-011", company: "Charlie Obras", occurredAt: daysAgo(12, "09:15") },
+  { id: "12", action: "register_measurement", actor: "Ana Costa Alves", process: "OBR-2026-007", company: "Delta Empreend.", occurredAt: daysAgo(18, "15:50") },
+  { id: "13", action: "create_company", actor: "Paulo Chaves", process: "-", company: "India Saneamento", occurredAt: daysAgo(25, "10:40") },
+  { id: "14", action: "approve_document", actor: "Maria Oliveira Souza", process: "OBR-2026-042", company: "Construtora Alfa", occurredAt: daysAgo(45, "08:55") },
 ];
