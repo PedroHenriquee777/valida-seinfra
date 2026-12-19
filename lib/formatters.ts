@@ -26,6 +26,13 @@ export function formatDate(isoDate: string): string {
   return `${day}/${month}/${year}`;
 }
 
+// recebe AAAA-MM-DDTHH:mm e devolve DD/MM/AAAA HH:mm
+export function formatDateTime(isoDateTime: string): string {
+  const [date, time = ""] = isoDateTime.split("T");
+
+  return `${formatDate(date)} ${time.slice(0, 5)}`.trim();
+}
+
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",
