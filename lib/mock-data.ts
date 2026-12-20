@@ -4,6 +4,7 @@ import type { Work } from "@/types/work";
 import type { Measurement } from "@/types/measurement";
 import type { Pendency } from "@/types/pendency";
 import type { UserRecord } from "@/types/user";
+import type { ReportRecord } from "@/types/report";
 
 
 
@@ -110,4 +111,14 @@ export const MOCK_USERS: UserRecord[] = [
   { id: "10", name: "Lucas Ribeiro Castro", department: "Engenharia", role: "inspector", status: "inactive", lastAccessAt: "2026-08-28" },
   { id: "11", name: "Fernanda Araújo Melo", department: "Jurídico", role: "admin", status: "active", lastAccessAt: "2026-09-01" },
   { id: "12", name: "Gabriel Teixeira Lopes", department: "Fiscal", role: "analyst", status: "active", lastAccessAt: "2026-08-30" },
+];
+
+// temporario: substituir pelos dados da API
+export const MOCK_REPORTS: ReportRecord[] = [
+  { id: "1", name: "Documentos - Reforma Escola Central", type: "work_documents", generatedBy: "Ana Ferreira", generatedAt: "2026-10-22", status: "ready" },
+  { id: "2", name: "Obras por período - OUT/2026", type: "works_by_period", generatedBy: "Carlos Mendes", generatedAt: "2026-10-21", status: "ready" },
+  { id: "3", name: "Documentos por período - Data de envio", type: "documents_by_period", generatedBy: "Beatriz Lima", generatedAt: "2026-10-19", status: "ready" },
+  { id: "4", name: "Documentos - Obra USB", type: "work_documents", generatedBy: "Diego Santos", generatedAt: "2026-10-15", status: "error" },
+  { id: "5", name: "Obras por período - OUT/2026", type: "works_by_period", generatedBy: "Rafael Peixe", generatedAt: "2026-10-22", status: "ready" },
+  { id: "6", name: "Documentos - Obra HTC", type: "work_documents", generatedBy: "Alan Júnior", generatedAt: "2026-10-22", status: "error" },
 ];
