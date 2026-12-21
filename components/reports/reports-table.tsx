@@ -24,7 +24,9 @@ const TITLE_ID = "reports-list-title";
 const HEAD_CLASS = "h-12 px-4 text-center font-semibold whitespace-normal text-gray-800";
 const CELL_CLASS = "h-14 px-4 text-center break-words whitespace-normal";
 
-// relatório com erro é gerado de novo; relatório pronto é baixado
+// o report define a acao exibida (baixar quando esta pronto, gerar novamente quando ha erro)
+// e o rotulo acessivel com o nome do relatorio. com a api, o id sera usado para baixar,
+// gerar novamente ou visualizar. por enquanto os botoes nao tem acao.
 function ReportActions({ report, className }: { report: ReportRecord; className?: string }) {
   const isReady = report.status === "ready";
 
