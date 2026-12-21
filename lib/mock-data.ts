@@ -6,9 +6,9 @@ import type { Pendency } from "@/types/pendency";
 import type { UserRecord } from "@/types/user";
 import type { ReportRecord } from "@/types/report";
 
+// Todo o conteúdo deste arquivo são dados mock, usados para testes.
+// Posteriormente serão substituídos pelos dados da API.
 
-
-// temporario: substituir pelos dados da API
 export const MOCK_STATS: DashboardStat[] = [
   { id: "works-in-progress", value: 12, label: "Obras em andamento", color: "blue" },
   { id: "documents-sent", value: 84, label: "Documentos enviados", color: "purple" },
@@ -16,7 +16,6 @@ export const MOCK_STATS: DashboardStat[] = [
   { id: "approved", value: 18, label: "Aprovados", color: "green" },
 ];
 
-// temporario: substituir pelos dados da API
 export const MOCK_PENDING_ANALYSES: PendingAnalysis[] = [
     {
         id: "1",
@@ -41,7 +40,6 @@ export const MOCK_PENDING_ANALYSES: PendingAnalysis[] = [
     },
 ];
 
-// temporario: substituir pelos dados da API
 export const MOCK_COMPANIES: Company[] = [
   { id: "1", legalName: "Construtora Alfa Ltda", tradeName: "Construtora Alfa", cnpj: "12345678000190", worksCount: 4, status: "active" },
   { id: "2", legalName: "Edificações Bravo S.A.", tradeName: "Bravo Engenharia", cnpj: "23456789000111", worksCount: 2, status: "active" },
@@ -57,7 +55,6 @@ export const MOCK_COMPANIES: Company[] = [
   { id: "12", legalName: "Lima Construtora Ltda", tradeName: "Lima Construtora", cnpj: "11223344000155", worksCount: 8, status: "active" },
 ];
 
-// temporario: substituir pelos dados da API
 export const MOCK_WORKS: Work[] = [
   { id: "1", code: "OBR-2026-042", title: "Reforma Central", company: { id: "1", name: "Construtora Alfa" }, status: "completed", createdAt: "2026-09-09" },
   { id: "2", code: "OBR-2026-038", title: "Escola João XXIII", company: { id: "2", name: "Bravo Engenharia" }, status: "in_progress", createdAt: "2026-08-20" },
@@ -69,7 +66,6 @@ export const MOCK_WORKS: Work[] = [
   { id: "8", code: "OBR-2026-007", title: "Creche Municipal", company: { id: "4", name: "Delta Empreend." }, status: "in_progress", createdAt: "2026-02-09" },
 ];
 
-// temporario: substituir pelos dados da API
 export const MOCK_MEASUREMENTS: Measurement[] = [
   { id: "1", number: 2, work: { id: "1", title: "Reforma Central" }, date: "2026-09-09", accumulatedValue: 320000 },
   { id: "2", number: 1, work: { id: "2", title: "Escola João XXIII" }, date: "2026-09-09", accumulatedValue: 270000 },
@@ -81,7 +77,6 @@ export const MOCK_MEASUREMENTS: Measurement[] = [
   { id: "8", number: 1, work: { id: "4", title: "Construção UBS" }, date: "2026-07-05", accumulatedValue: 200000 },
 ];
 
-// temporario: substituir pelos dados da API
 export const MOCK_PENDENCIES: Pendency[] = [
   { id: "1", process: "OBR-2024-014", department: "Financeiro", assignee: "Clark", reason: "Certidão vencida", date: "2026-10-22", status: "approved" },
   { id: "2", process: "OBR-2024-014", department: "Financeiro", assignee: "Clark", reason: "Certidão vencida", date: "2026-10-22", status: "in_review" },
@@ -97,7 +92,6 @@ export const MOCK_PENDENCIES: Pendency[] = [
   { id: "12", process: "OBR-2024-024", department: "Jurídico", assignee: "Bruce", reason: "Certidão vencida", date: "2026-10-13", status: "approved" },
 ];
 
-// temporario: substituir pelos dados da API
 export const MOCK_USERS: UserRecord[] = [
   { id: "1", name: "Clark da Silva Ferreira", department: "Financeiro", role: "admin", status: "active", lastAccessAt: "2026-09-08" },
   { id: "2", name: "Maria Oliveira Souza", department: "Jurídico", role: "analyst", status: "active", lastAccessAt: "2026-09-07" },
@@ -113,7 +107,6 @@ export const MOCK_USERS: UserRecord[] = [
   { id: "12", name: "Gabriel Teixeira Lopes", department: "Fiscal", role: "analyst", status: "active", lastAccessAt: "2026-08-30" },
 ];
 
-// temporario: substituir pelos dados da API
 export const MOCK_REPORTS: ReportRecord[] = [
   { id: "1", name: "Documentos - Reforma Escola Central", type: "work_documents", generatedBy: "Ana Ferreira", generatedAt: "2026-10-22", status: "ready" },
   { id: "2", name: "Obras por período - OUT/2026", type: "works_by_period", generatedBy: "Carlos Mendes", generatedAt: "2026-10-21", status: "ready" },
