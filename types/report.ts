@@ -7,7 +7,6 @@ export type ReportRecord = {
   name: string;
   type: ReportType;
   generatedBy: string;
-  // data de geração no formato AAAA-MM-DD
   generatedAt: string;
   status: ReportStatus;
 };
