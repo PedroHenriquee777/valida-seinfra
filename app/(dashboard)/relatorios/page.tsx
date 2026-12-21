@@ -13,16 +13,16 @@ export default async function ReportsPage() {
   const reports = await getReports();
 
   return (
-    <main className="w-full flex-1 bg-background px-4 py-6 sm:px-8 sm:py-8">
+    <main className="w-full flex-1 bg-background px-4 py-8 sm:px-8 sm:py-10">
       <Breadcrumb current="Relatórios" />
 
-      <h1 className="mt-1 text-2xl font-bold text-primary">Relatórios</h1>
+      <h1 className="mt-4 text-2xl font-bold text-primary">Relatórios</h1>
 
-      <div className="mt-4">
+      <div className="mt-6">
         <ReportTypeCards />
       </div>
 
-      <div className="mt-4">
+      <div className="mt-6 md:mt-10">
         <ReportsTable items={reports} />
       </div>
     </main>
