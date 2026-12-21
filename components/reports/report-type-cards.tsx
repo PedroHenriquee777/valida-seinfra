@@ -20,14 +20,14 @@ export function ReportTypeCards() {
                         <Icon className="size-5" />
                     </span>
 
-                    <h2
+                    <h1
                         className={cn(
                             "mt-3 inline-block border-b-2 pb-1 text-base font-bold text-foreground",
                             CARD_COLOR_CLASS[color].line,
                         )}
                     >
                         {title}
-                    </h2>
+                    </h1>
 
                     <p className="mt-2 text-sm text-gray-800">{description}</p>
                 </article>
