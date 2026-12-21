@@ -1,4 +1,4 @@
-import { Download, Eye, FileText, RefreshCw } from "lucide-react";
+import { ArrowDownToLine, Eye, FileText, RefreshCw } from "lucide-react";
 
 import { RowActionButton } from "@/components/shared/row-action-button";
 import { ReportStatusBadge } from "@/components/reports/report-status-badge";
@@ -31,7 +31,7 @@ function ReportActions({ report, className }: { report: ReportRecord; className?
   return (
     <div className={cn("flex items-center justify-center gap-2", className)}>
       <RowActionButton
-        icon={isReady ? Download : RefreshCw}
+        icon={isReady ? ArrowDownToLine : RefreshCw}
         title={isReady ? "Baixar" : "Gerar novamente"}
         label={`${isReady ? "Baixar" : "Gerar novamente"} relatório ${report.name}`}
       />
@@ -64,11 +64,11 @@ export function ReportsTable({ items }: ReportsTableProps) {
               <TableHeader>
                 <TableRow className="border-row-divider hover:bg-transparent">
                   <TableHead className={cn(HEAD_CLASS, "text-left")}>Relatório</TableHead>
-                  <TableHead className={HEAD_CLASS}>Tipo</TableHead>
-                  <TableHead className={HEAD_CLASS}>Gerado por</TableHead>
+                  <TableHead className={cn(HEAD_CLASS, "text-left")}>Tipo</TableHead>
+                  <TableHead className={cn(HEAD_CLASS, "text-left")}>Gerado por</TableHead>
                   <TableHead className={HEAD_CLASS}>Data</TableHead>
                   <TableHead className={HEAD_CLASS}>Status</TableHead>
-                  <TableHead className={HEAD_CLASS}>Ações</TableHead>
+                  <TableHead className={cn(HEAD_CLASS, "text-right")}>Ações</TableHead>
                 </TableRow>
               </TableHeader>
 
@@ -76,12 +76,12 @@ export function ReportsTable({ items }: ReportsTableProps) {
                 {items.map((report) => (
                   <TableRow key={report.id} className="border-row-divider hover:bg-table-header/50">
                     <TableCell className={cn(CELL_CLASS, "text-left font-bold text-foreground")}>
-                      {report.name}
+                      <span className="block max-w-44">{report.name}</span>
                     </TableCell>
-                    <TableCell className={cn(CELL_CLASS, "text-gray-800")}>
+                    <TableCell className={cn(CELL_CLASS, "text-left text-gray-800")}>
                       {REPORT_TYPE_LABEL[report.type]}
                     </TableCell>
-                    <TableCell className={cn(CELL_CLASS, "text-gray-800")}>
+                    <TableCell className={cn(CELL_CLASS, "text-left text-gray-800")}>
                       {report.generatedBy}
                     </TableCell>
                     <TableCell className={cn(CELL_CLASS, "text-gray-800")}>
@@ -91,7 +91,7 @@ export function ReportsTable({ items }: ReportsTableProps) {
                       <ReportStatusBadge status={report.status} />
                     </TableCell>
                     <TableCell className={CELL_CLASS}>
-                      <ReportActions report={report} />
+                      <ReportActions report={report} className="justify-end" />
                     </TableCell>
                   </TableRow>
                 ))}
