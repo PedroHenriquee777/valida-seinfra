@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -8,6 +7,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ClipboardCheck } from "lucide-react";
+import Link from "next/link";
 
 import { formatDate } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
@@ -27,19 +27,16 @@ type AnalyzeButtonProps = {
 
 function AnalyzeButton({ item, className }: AnalyzeButtonProps) {
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      // TEMPORÁRIO: levar para a tela de análise quando ela existir.
+    <Link
+      href={`/processos/${encodeURIComponent(item.processId)}`}
       aria-label={`Analisar ${item.document} da obra ${item.work}`}
       className={cn(
-        "cursor-pointer rounded-sm border-[1.5px] border-blue-600 bg-card px-3 text-xs text-blue-600 hover:bg-blue-600/10 hover:text-blue-600",
+        "inline-flex h-7 cursor-pointer items-center justify-center rounded-sm border-[1.5px] border-blue-600 bg-card px-3 text-xs font-medium whitespace-nowrap text-blue-600 hover:bg-blue-600/10",
         className,
       )}
     >
       Analisar
-    </Button>
+    </Link>
   );
 }
 
