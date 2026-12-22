@@ -110,18 +110,18 @@ export const MOCK_USERS: UserRecord[] = [
 ];
 
 export const MOCK_AUDIT_LOGS: AuditRecord[] = [
-  { id: "1", action: "approval", actor: "João Silva", document: "Certidão Federal", subject: "Reforma Escola Central", occurredAt: getPeriodDateTime(0, "11:05") },
-  { id: "2", action: "rejection", actor: "Maria Oliveira", document: "CNDT", subject: "Reforma Escola Central", occurredAt: getPeriodDateTime(0, "10:40") },
-  { id: "3", action: "correction_request", actor: "Maria Oliveira", document: "Contrato Social", subject: "Pavimentação Rua A", occurredAt: getPeriodDateTime(0, "10:22") },
-  { id: "4", action: "document_submission", actor: "Construtora Alfa", document: "Certidão Federal", subject: "Reforma Escola Central", occurredAt: getPeriodDateTime(0, "10:17") },
-  { id: "5", action: "process_creation", actor: "Ana Costa", subject: "Reforma Escola Central", occurredAt: getPeriodDateTime(1, "09:02") },
-  { id: "6", action: "data_change", actor: "Ana Costa", subject: "Empresa Construtora Beta", occurredAt: getPeriodDateTime(1, "08:44") },
-  { id: "7", action: "approval", actor: "Paulo Chaves", document: "FGTS", subject: "Pavimentação Rua A", occurredAt: getPeriodDateTime(3, "14:10") },
-  { id: "8", action: "document_submission", actor: "Bravo Engenharia", document: "CNDT", subject: "Pavimentação Rua A", occurredAt: getPeriodDateTime(5, "10:02") },
-  { id: "9", action: "rejection", actor: "Carlos Mendes", document: "Contrato Social", subject: "Reforma Escola Central", occurredAt: getPeriodDateTime(12, "09:15") },
-  { id: "10", action: "correction_request", actor: "Maria Oliveira", document: "FGTS", subject: "Reforma Escola Central", occurredAt: getPeriodDateTime(18, "15:50") },
-  { id: "11", action: "process_creation", actor: "Paulo Chaves", subject: "Pavimentação Rua A", occurredAt: getPeriodDateTime(25, "10:40") },
-  { id: "12", action: "data_change", actor: "Ana Costa", subject: "Empresa Construtora Alfa", occurredAt: getPeriodDateTime(45, "08:55") },
+  { id: "1", action: "approval", actor: "João Silva", process: "OBR-2026-042", document: "Certidão Federal", work: "Reforma Escola Central", occurredAt: getPeriodDateTime(0, "11:05") },
+  { id: "2", action: "rejection", actor: "Maria Oliveira", process: "OBR-2026-042", document: "CNDT", work: "Reforma Escola Central", occurredAt: getPeriodDateTime(0, "10:40") },
+  { id: "3", action: "correction_request", actor: "Maria Oliveira", process: "OBR-2026-031", document: "Contrato Social", work: "Pavimentação Rua A", occurredAt: getPeriodDateTime(0, "10:22") },
+  { id: "4", action: "document_submission", actor: "Construtora Alfa", process: "OBR-2026-042", document: "Certidão Federal", work: "Reforma Escola Central", occurredAt: getPeriodDateTime(0, "10:17") },
+  { id: "5", action: "process_creation", actor: "Ana Costa", process: "OBR-2026-042", work: "Reforma Escola Central", occurredAt: getPeriodDateTime(1, "09:02") },
+  { id: "6", action: "data_change", actor: "Ana Costa", company: "Construtora Beta", occurredAt: getPeriodDateTime(1, "08:44") },
+  { id: "7", action: "approval", actor: "Paulo Chaves", process: "OBR-2026-031", document: "FGTS", work: "Pavimentação Rua A", occurredAt: getPeriodDateTime(3, "14:10") },
+  { id: "8", action: "document_submission", actor: "Bravo Engenharia", process: "OBR-2026-031", document: "CNDT", work: "Pavimentação Rua A", occurredAt: getPeriodDateTime(5, "10:02") },
+  { id: "9", action: "rejection", actor: "Carlos Mendes", process: "OBR-2026-042", document: "Contrato Social", work: "Reforma Escola Central", occurredAt: getPeriodDateTime(12, "09:15") },
+  { id: "10", action: "correction_request", actor: "Maria Oliveira", process: "OBR-2026-042", document: "FGTS", work: "Reforma Escola Central", occurredAt: getPeriodDateTime(18, "15:50") },
+  { id: "11", action: "process_creation", actor: "Paulo Chaves", process: "OBR-2026-031", work: "Pavimentação Rua A", occurredAt: getPeriodDateTime(25, "10:40") },
+  { id: "12", action: "data_change", actor: "Ana Costa", company: "Construtora Alfa", occurredAt: getPeriodDateTime(45, "08:55") },
 ];
 
 export const MOCK_REPORTS: ReportRecord[] = [

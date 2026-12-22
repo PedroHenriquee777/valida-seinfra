@@ -14,8 +14,9 @@ export type AuditRecord = {
   id: string;
   action: AuditAction;
   actor: string;
+  process?: string;
+  work?: string;
+  company?: string;
   document?: string;
-  // obra ou empresa afetada pela ação
-  subject: string;
   occurredAt: string;
 };

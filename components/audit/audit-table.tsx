@@ -23,9 +23,11 @@ const TITLE_ID = "audit-list-title";
 const HEAD_CLASS = "h-12 px-4 font-semibold whitespace-normal text-gray-800";
 const CELL_CLASS = "px-4 py-3 break-words whitespace-normal";
 
-// "Fulano · Documento — Obra", omitindo o documento quando a ação não tem um
-function describe({ actor, document, subject }: AuditRecord) {
-  return `${actor} · ${document ? `${document} — ${subject}` : subject}`;
+function describe({ actor, document, work, company}: AuditRecord) {
+  const target = work ?? (company ? `Empresa ${company}` : "");
+  const details = [document, target].filter(Boolean).join(" - ");
+
+  return details ? `${actor} · ${details}` : actor;
 }
 
 function DetailsButton({ record }: { record: AuditRecord }) {

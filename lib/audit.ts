@@ -77,8 +77,10 @@ export async function getAuditLogs({
         const matchesSearch =
             term === "" ||
             normalizeText(record.actor).includes(term) ||
+            normalizeText(record.process ?? "").includes(term) ||
+            normalizeText(record.work ?? "").includes(term) ||
+            normalizeText(record.company ?? "").includes(term) ||
             normalizeText(record.document ?? "").includes(term) ||
-            normalizeText(record.subject).includes(term) ||
             normalizeText(AUDIT_ACTION_LABEL[record.action]).includes(term);
 
         return matchesAction && matchesPeriod && matchesSearch;
