@@ -100,14 +100,14 @@ export function AuditFilters({ defaultValues }: AuditFiltersProps) {
       <CollapsibleFilters buttonClassName="sm:col-span-2">
         <FilterSelect
           name="action"
-          label="Ações"
+          label="Ação"
           defaultValue={action}
           allLabel="Todas as ações"
           options={AUDIT_ACTIONS.map((value) => ({ value, label: AUDIT_ACTION_LABEL[value] }))}
         />
         <FilterSelect
           name="period"
-          label="Data"
+          label="Período"
           defaultValue={period}
           options={AUDIT_PERIODS.map((value) => ({ value, label: AUDIT_PERIOD_LABEL[value] }))}
         />
