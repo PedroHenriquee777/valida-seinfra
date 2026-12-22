@@ -10,9 +10,9 @@ export const DOCUMENT_STATUS_LABEL: Record<DocumentStatus, string> = {
     awaiting_correction: "Correção",
     rejected: "Reprovado",
 };
-export const PROCESS_TAB_LABEL: Record<ProcessTab, String> = {
-    documents: "documentos",
-    history: "historico",
+export const PROCESS_TAB_LABEL: Record<ProcessTab, string> = {
+    documents: "Documentos",
+    history: "Históricos",
 };
 
 export const PROCESS_TAB_QUERY: Record<ProcessTab, string> = {
@@ -20,7 +20,7 @@ export const PROCESS_TAB_QUERY: Record<ProcessTab, string> = {
     history: "historico",
 };
 
-export const PROCESS_TABS = Object.keys(PROCESS_TABS_LABEL) as ProcessTab[];
+export const PROCESS_TABS = Object.keys(PROCESS_TAB_LABEL) as ProcessTab[];
 
 type GetProcessDocumentsResult = {
     work: string;
