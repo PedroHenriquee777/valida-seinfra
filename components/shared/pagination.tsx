@@ -26,8 +26,33 @@ function buildHref(basePath: string, query: Record<string, string>, page: number
 
 const ARROW_CLASS = "flex size-8 items-center justify-center rounded-sm text-gray-800";
 
+// até esse total mostra todas as páginas; acima, abrevia com reticências (ex.: 1 2 3 ... 26)
+const MAX_FULL_PAGES = 7;
+
+type PageItem = number | "ellipsis";
+
+function buildPageItems(page: number, totalPages: number): PageItem[] {
+  if (totalPages <= MAX_FULL_PAGES) {
+    return Array.from({ length: totalPages }, (_, index) => index + 1);
+  }
+
+  // primeira, última, a atual e suas vizinhas
+  const visible = new Set([1, totalPages, page - 1, page, page + 1]);
+  // perto do início/fim mostra 3 páginas seguidas, como no layout
+  if (page <= 2) visible.add(3);
+  if (page >= totalPages - 1) visible.add(totalPages - 2);
+
+  const sorted = [...visible]
+    .filter((item) => item >= 1 && item <= totalPages)
+    .sort((a, b) => a - b);
+
+  return sorted.flatMap((item, index) =>
+    index > 0 && item - sorted[index - 1] > 1 ? (["ellipsis", item] as PageItem[]) : [item],
+  );
+}
+
 export function Pagination({ page, totalPages, basePath, query }: PaginationProps) {
-  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+  const pages = buildPageItems(page, totalPages);
 
   return (
     <nav aria-label="Paginação" className="flex items-center gap-1">
@@ -45,19 +70,25 @@ export function Pagination({ page, totalPages, basePath, query }: PaginationProp
         </span>
       )}
 
-      {pages.map((item) => (
-        <Link
-          key={item}
-          href={buildHref(basePath, query, item)}
-          aria-current={item === page ? "page" : undefined}
-          className={cn(
-            "flex size-8 items-center justify-center rounded-sm text-sm text-gray-800 hover:bg-table-header",
-            item === page && "font-bold text-blue-600",
-          )}
-        >
-          {item}
-        </Link>
-      ))}
+      {pages.map((item, index) =>
+        item === "ellipsis" ? (
+          <span key={`ellipsis-${index}`} aria-hidden className="px-1 text-sm text-gray-800">
+            ...
+          </span>
+        ) : (
+          <Link
+            key={item}
+            href={buildHref(basePath, query, item)}
+            aria-current={item === page ? "page" : undefined}
+            className={cn(
+              "flex size-8 items-center justify-center rounded-sm text-sm text-gray-800 hover:bg-table-header",
+              item === page && "font-bold text-blue-600",
+            )}
+          >
+            {item}
+          </Link>
+        ),
+      )}
 
       {page < totalPages ? (
         <Link
