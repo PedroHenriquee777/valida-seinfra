@@ -9,6 +9,7 @@ export type DashboardStat = {
 
 export type PendingAnalysis = {
     id: string;
+    processId: string;
     work: string;
     document: string;
     company: string;
