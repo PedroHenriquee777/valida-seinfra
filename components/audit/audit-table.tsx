@@ -1,5 +1,6 @@
-import { ShieldCheck } from "lucide-react";
+import { ChevronRight, ShieldCheck } from "lucide-react";
 
+import { AuditActionIcon } from "@/components/audit/audit-action-icon";
 import {
   Table,
   TableBody,
@@ -9,7 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { AUDIT_ACTION_LABEL } from "@/lib/audit";
-import { formatDateTime } from "@/lib/formatters";
+import { formatRelativeDateTime } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
 import type { AuditRecord } from "@/types/audit";
 
@@ -22,12 +23,22 @@ const TITLE_ID = "audit-list-title";
 const HEAD_CLASS = "h-12 px-4 font-semibold whitespace-normal text-gray-800";
 const CELL_CLASS = "px-4 py-3 break-words whitespace-normal";
 
-// "Processo · Empresa · por Fulano", omitindo o que não se aplica à ação
-function describe({ process, company, actor }: AuditRecord) {
-  return [process, company]
-    .filter((value) => value !== "-")
-    .concat(`por ${actor}`)
-    .join(" · ");
+// "Fulano · Documento — Obra", omitindo o documento quando a ação não tem um
+function describe({ actor, document, subject }: AuditRecord) {
+  return `${actor} · ${document ? `${document} — ${subject}` : subject}`;
+}
+
+function DetailsButton({ record }: { record: AuditRecord }) {
+  return (
+    // TEMPORÁRIO: levar para os detalhes da ação quando eles existirem.
+    <button
+      type="button"
+      aria-label={`Ver detalhes: ${AUDIT_ACTION_LABEL[record.action]}, ${describe(record)}`}
+      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-sm text-gray-800 hover:bg-table-header"
+    >
+      <ChevronRight aria-hidden className="size-5" />
+    </button>
+  );
 }
 
 function EmptyState() {
@@ -69,8 +80,11 @@ export function AuditTable({ items }: AuditTableProps) {
             <Table aria-labelledby={TITLE_ID}>
               <TableHeader>
                 <TableRow className="border-row-divider hover:bg-transparent">
-                  <TableHead className={cn(HEAD_CLASS, "text-left")}>Ações</TableHead>
-                  <TableHead className={cn(HEAD_CLASS, "w-48 text-right")}>Data</TableHead>
+                  <TableHead className={cn(HEAD_CLASS, "text-left")}>Ação</TableHead>
+                  <TableHead className={cn(HEAD_CLASS, "w-48 text-center")}>Período</TableHead>
+                  <TableHead className="w-14">
+                    <span className="sr-only">Detalhes</span>
+                  </TableHead>
                 </TableRow>
               </TableHeader>
 
@@ -81,13 +95,22 @@ export function AuditTable({ items }: AuditTableProps) {
                     className="border-row-divider hover:bg-table-header/50"
                   >
                     <TableCell className={CELL_CLASS}>
-                      <p className="font-bold text-foreground">
-                        {AUDIT_ACTION_LABEL[record.action]}
-                      </p>
-                      <p className="text-sm text-muted-foreground">{describe(record)}</p>
+                      <div className="flex items-center gap-3">
+                        <AuditActionIcon action={record.action} />
+
+                        <div className="min-w-0">
+                          <p className="font-bold text-foreground">
+                            {AUDIT_ACTION_LABEL[record.action]}
+                          </p>
+                          <p className="text-sm text-muted-foreground">{describe(record)}</p>
+                        </div>
+                      </div>
                     </TableCell>
-                    <TableCell className={cn(CELL_CLASS, "text-right text-gray-800")}>
-                      {formatDateTime(record.occurredAt)}
+                    <TableCell className={cn(CELL_CLASS, "text-center font-semibold text-gray-800")}>
+                      {formatRelativeDateTime(record.occurredAt)}
+                    </TableCell>
+                    <TableCell className="w-14 px-2 py-3">
+                      <DetailsButton record={record} />
                     </TableCell>
                   </TableRow>
                 ))}
@@ -97,14 +120,25 @@ export function AuditTable({ items }: AuditTableProps) {
 
           <ul className="space-y-3 md:hidden">
             {items.map((record) => (
-              <li key={record.id} className="rounded-lg border border-card-border bg-card p-4">
-                <p className="break-words font-bold text-primary">
-                  {AUDIT_ACTION_LABEL[record.action]}
-                </p>
-                <p className="mt-1 break-words text-sm text-muted-foreground">
-                  {describe(record)}
-                </p>
-                <p className="mt-3 text-sm text-gray-800">{formatDateTime(record.occurredAt)}</p>
+              <li
+                key={record.id}
+                className="flex items-center gap-3 rounded-lg border border-card-border bg-card p-4"
+              >
+                <AuditActionIcon action={record.action} />
+
+                <div className="min-w-0 flex-1">
+                  <p className="break-words font-bold text-foreground">
+                    {AUDIT_ACTION_LABEL[record.action]}
+                  </p>
+                  <p className="mt-1 break-words text-sm text-muted-foreground">
+                    {describe(record)}
+                  </p>
+                  <p className="mt-2 text-sm font-semibold text-gray-800">
+                    {formatRelativeDateTime(record.occurredAt)}
+                  </p>
+                </div>
+
+                <DetailsButton record={record} />
               </li>
             ))}
           </ul>

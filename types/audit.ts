@@ -1,12 +1,10 @@
 export type AuditAction =
-  | "approve_document"
-  | "reject_document"
-  | "send_document"
-  | "create_company"
-  | "create_work"
-  | "register_measurement"
-  | "edit_user"
-  | "login";
+  | "approval"
+  | "rejection"
+  | "correction_request"
+  | "document_submission"
+  | "process_creation"
+  | "data_change";
 
 export type AuditActionFilter = AuditAction | "";
 
@@ -16,8 +14,8 @@ export type AuditRecord = {
   id: string;
   action: AuditAction;
   actor: string;
-  process: string;
-  company: string;
-  // data e hora no formato AAAA-MM-DDTHH:mm
+  document?: string;
+  // obra ou empresa afetada pela ação
+  subject: string;
   occurredAt: string;
 };

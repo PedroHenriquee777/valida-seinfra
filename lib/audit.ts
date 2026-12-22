@@ -1,4 +1,4 @@
-import { normalizeText } from "@/lib/formatters";
+import { normalizeText, toIsoDateTime } from "@/lib/formatters";
 import { MOCK_AUDIT_LOGS } from "@/lib/mock-data";
 import type {
     AuditAction,
@@ -10,14 +10,12 @@ import type {
 export const AUDIT_PAGE_SIZE = 6;
 
 export const AUDIT_ACTION_LABEL: Record<AuditAction, string> = {
-    approve_document: "Aprovou documento",
-    reject_document: "Reprovou documento",
-    send_document: "Enviou documento",
-    create_company: "Cadastrou empresa",
-    create_work: "Cadastrou obra",
-    register_measurement: "Registrou medição",
-    edit_user: "Alterou usuário",
-    login: "Acessou o sistema",
+    approval: "Aprovação",
+    rejection: "Reprovação",
+    correction_request: "Solicitação de correção",
+    document_submission: "Envio de documento",
+    process_creation: "Criação de processo",
+    data_change: "Alteração de dados",
 };
 
 export const AUDIT_PERIOD_LABEL: Record<AuditPeriod, string> = {
@@ -59,9 +57,7 @@ function getPeriodStart(period: AuditPeriod): string {
     const start = new Date();
     start.setDate(start.getDate() - PERIOD_DAYS[period]);
 
-    const pad = (value: number) => String(value).padStart(2, "0");
-
-    return `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}T${pad(start.getHours())}:${pad(start.getMinutes())}`;
+    return toIsoDateTime(start);
 }
 
 // temporario: substituir pela chamada à API (busca e paginação no backend)
@@ -80,9 +76,9 @@ export async function getAuditLogs({
 
         const matchesSearch =
             term === "" ||
-            normalizeText(record.process).includes(term) ||
-            normalizeText(record.company).includes(term) ||
             normalizeText(record.actor).includes(term) ||
+            normalizeText(record.document ?? "").includes(term) ||
+            normalizeText(record.subject).includes(term) ||
             normalizeText(AUDIT_ACTION_LABEL[record.action]).includes(term);
 
         return matchesAction && matchesPeriod && matchesSearch;
