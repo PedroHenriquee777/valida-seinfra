@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import type { DocumentStatus } from "@/types/process";
 
 const STATUS_CLASS: Record<DocumentStatus, string> = {
-    approved: "bg-sucess text-sucess-foreground",
+    approved: "bg-success text-success-foreground",
     in_review: "bg-info text-info-foreground",
     pending: "bg-pending text-pending-foreground",
     awaiting_correction: "bg-warning text-warning-foreground",
