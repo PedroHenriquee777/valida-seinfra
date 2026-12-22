@@ -41,3 +41,38 @@ const currencyFormatter = new Intl.NumberFormat("pt-BR", {
 export function formatCurrency(value: number): string {
   return currencyFormatter.format(value);
 }
+
+const pad = (value: number) => String(value).padStart(2, "0");
+
+function toIsoDate(date: Date): string {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+// converte uma data para AAAA-MM-DDTHH:mm
+export function toIsoDateTime(date: Date): string {
+  return `${toIsoDate(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+// data/hora (AAAA-MM-DDTHH:mm) de "N dias atrás" no horário informado;
+// usada para montar dados que caiam dentro do período filtrado
+export function getPeriodDateTime(daysAgo: number, time: string): string {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+
+  return `${toIsoDate(date)}T${time}`;
+}
+
+// "Hoje, 10:40" e "Ontem, 09:02"; de dias anteriores em diante, a data completa
+export function formatRelativeDateTime(isoDateTime: string): string {
+  const [date, time = ""] = isoDateTime.split("T");
+  const hour = time.slice(0, 5);
+
+  const today = new Date();
+  const yesterday = new Date();
+  yesterday.setDate(today.getDate() - 1);
+
+  if (date === toIsoDate(today)) return `Hoje, ${hour}`;
+  if (date === toIsoDate(yesterday)) return `Ontem, ${hour}`;
+
+  return formatDateTime(isoDateTime);
+}
