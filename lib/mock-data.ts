@@ -149,6 +149,13 @@ export const MOCK_PROCESSES: Process[] = [
       { id: "5", name: "CNDT", status: "rejected" },
       { id: "6", name: "Balanço Patrimonial", status: "pending" },
     ],
+    history: [
+      { id: "1", type: "process_created", title: "Processo criado", author: "João Silva (Controladoria)", occurredAt: "2026-08-21T09:12", status: "approved" },
+      { id: "2", type: "certificate_sent", title: "Certidão Federal enviada", author: "Construtora JDA LTDA", occurredAt: "2026-08-21T16:42", status: "sent" },
+      { id: "3", type: "fgts_sent", title: "FGTS enviado", author: "Construtora JBA LTDA", occurredAt: "2026-08-22T10:18", status: "sent" },
+      { id: "4", type: "correction_requested", title: "Setor de Engenharia solicitou correção", author: "Valdir Santiago (Engenharia)", occurredAt: "2026-08-22T08:35", status: "correction" },
+      { id: "5", type: "documents_approved", title: "Setor Jurídico aprovou documentos", author: "Caroline Andrade (Jurídico)", occurredAt: "2026-08-23T15:14", status: "approved" },
+    ],
   },
   {
     id: "2",
@@ -163,6 +170,9 @@ export const MOCK_PROCESSES: Process[] = [
       { id: "7", name: "Balanço Patrimonial", status: "rejected" },
       { id: "8", name: "Alvará de Construção", status: "pending" },
     ],
+    history: [
+      { id: "1", type: "process_created", title: "Processo criado", author: "João Silva (Controladoria)", occurredAt: "2026-08-18T10:05", status: "approved" },
+    ],
   },
   {
     id: "3",
@@ -174,6 +184,9 @@ export const MOCK_PROCESSES: Process[] = [
       { id: "4", name: "FGTS", status: "pending" },
       { id: "5", name: "CNDT", status: "pending" },
       { id: "6", name: "Balanço Patrimonial", status: "approved" },
+    ],
+    history: [
+      { id: "1", type: "process_created", title: "Processo criado", author: "João Silva (Controladoria)", occurredAt: "2026-08-19T14:30", status: "approved" },
     ],
   },
 ];
