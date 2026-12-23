@@ -33,6 +33,14 @@ export function formatDateTime(isoDateTime: string): string {
   return `${formatDate(date)} ${time.slice(0, 5)}`.trim();
 }
 
+const MONTHS = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+
+export function formatDayMonth(isoDate: string): string {
+  const [, month, day] = isoDate.split("-");
+
+  return `${day} ${MONTHS[Number(month) - 1]}`;
+}
+
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",

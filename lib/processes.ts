@@ -1,5 +1,14 @@
+import { normalizeText } from "@/lib/formatters";
 import { MOCK_PROCESSES } from "@/lib/mock-data";
-import type { DocumentStatus, ProcessDocument, ProcessTab } from "@/types/process";
+import type {
+    DocumentStatus,
+    HistoryEvent,
+    HistoryEventFilter,
+    HistoryEventType,
+    HistoryStatus,
+    ProcessDocument,
+    ProcessTab,
+} from "@/types/process";
 
 export const PROCESS_DOCUMENTS_PAGE_SIZE = 6;
 
@@ -10,6 +19,22 @@ export const DOCUMENT_STATUS_LABEL: Record<DocumentStatus, string> = {
     awaiting_correction: "Correção",
     rejected: "Reprovado",
 };
+export const HISTORY_EVENT_LABEL: Record<HistoryEventType, string> = {
+    process_created: "Processo criado",
+    certificate_sent: "Certidão enviada",
+    fgts_sent: "FGTS enviado",
+    correction_requested: "Correção solicitada",
+    documents_approved: "Documentos aprovados",
+};
+
+export const HISTORY_EVENT_TYPES = Object.keys(HISTORY_EVENT_LABEL) as HistoryEventType[];
+
+export const HISTORY_STATUS_LABEL: Record<HistoryStatus, string> = {
+    approved: "Aprovado",
+    sent: "Enviado",
+    correction: "Correção",
+};
+
 export const PROCESS_TAB_LABEL: Record<ProcessTab, string> = {
     documents: "Documentos",
     history: "Históricos",
@@ -54,4 +79,29 @@ export async function getProcessDocuments(
         page: currentPage,
         totalPages,
     };
+}
+
+type GetProcessHistoryParams = {
+    search: string;
+    type: HistoryEventFilter;
+};
+
+//temporario: substituir pela chamada à API (busca no backend)
+export async function getProcessHistory(
+    processId: string,
+    { search, type }: GetProcessHistoryParams,
+): Promise<HistoryEvent[]> {
+    const process = MOCK_PROCESSES.find(({ id }) => id === processId);
+    const term = normalizeText(search);
+
+    return (process?.history ?? []).filter((event) => {
+        const matchesType = type === "" || event.type === type;
+
+        const matchesSearch =
+            term === "" ||
+            normalizeText(event.title).includes(term) ||
+            normalizeText(event.author).includes(term);
+
+        return matchesType && matchesSearch;
+    });
 }
