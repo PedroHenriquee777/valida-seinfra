@@ -1,15 +1,21 @@
-import { ChevronLeft, History } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ProcessDocumentsTable } from "@/components/processes/process-documents-table";
+import { ProcessHistory } from "@/components/processes/process-history";
 import { ProcessTabs } from "@/components/processes/process-tabs";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { Pagination } from "@/components/shared/pagination";
-import { getProcessDocuments, PROCESS_TAB_QUERY } from "@/lib/processes";
+import {
+  getProcessDocuments,
+  getProcessHistory,
+  HISTORY_EVENT_TYPES,
+  PROCESS_TAB_QUERY,
+} from "@/lib/processes";
 import { firstValue, parsePage, type SearchParams } from "@/lib/search-params";
-import type { ProcessTab } from "@/types/process";
+import type { HistoryEventFilter, ProcessTab } from "@/types/process";
 
 export const metadata: Metadata = {
   title: "Processos | ValidaSEINFRA",
@@ -19,17 +25,8 @@ function parseTab(value: string | undefined): ProcessTab {
   return value === PROCESS_TAB_QUERY.history ? "history" : "documents";
 }
 
-function HistoryPlaceholder() {
-  return (
-    // TEMPORÁRIO: construir o histórico do processo quando o figma dele existir.
-    <div className="mt-6 flex flex-col items-center justify-center gap-2 rounded-lg border border-card-border bg-card px-4 py-12 text-center">
-      <History aria-hidden className="size-10 text-muted-foreground" />
-      <p className="font-bold text-primary">Histórico indisponível</p>
-      <p className="text-sm text-muted-foreground">
-        As movimentações do processo aparecerão aqui.
-      </p>
-    </div>
-  );
+function parseEventType(value: string | undefined): HistoryEventFilter {
+  return HISTORY_EVENT_TYPES.find((type) => type === value) ?? "";
 }
 
 export default async function ProcessPage({
@@ -51,6 +48,10 @@ export default async function ProcessPage({
 
   const { work, items, total, page, totalPages } = process;
   const basePath = `/processos/${encodeURIComponent(id)}`;
+
+  const search = firstValue(query.search)?.trim() ?? "";
+  const type = parseEventType(firstValue(query.type));
+  const events = tab === "history" ? await getProcessHistory(id, { search, type }) : [];
 
   return (
     <main className="w-full flex-1 bg-background px-4 py-6 sm:px-8 sm:py-8">
@@ -85,7 +86,9 @@ export default async function ProcessPage({
           </div>
         </>
       ) : (
-        <HistoryPlaceholder />
+        <div className="mt-6">
+          <ProcessHistory basePath={basePath} events={events} defaultValues={{ search, type }} />
+        </div>
       )}
     </main>
   );
