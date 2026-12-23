@@ -8,7 +8,7 @@ import { ProcessTabs } from "@/components/processes/process-tabs";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { Pagination } from "@/components/shared/pagination";
 import { getProcessDocuments, PROCESS_TAB_QUERY } from "@/lib/processes";
-import { firstValue, type SearchParams } from "@/lib/search-params";
+import { firstValue, parsePage, type SearchParams } from "@/lib/search-params";
 import type { ProcessTab } from "@/types/process";
 
 export const metadata: Metadata = {
@@ -43,7 +43,7 @@ export default async function ProcessPage({
   const query = await searchParams;
 
   const tab = parseTab(firstValue(query.tab));
-  const requestedPage = Number(firstValue(query.page)) || 1;
+  const requestedPage = parsePage(firstValue(query.page));
 
   const process = await getProcessDocuments(id, requestedPage);
 
