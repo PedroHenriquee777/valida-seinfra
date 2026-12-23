@@ -7,6 +7,7 @@ import type { Pendency } from "@/types/pendency";
 import type { UserRecord } from "@/types/user";
 import type { AuditRecord } from "@/types/audit";
 import type { ReportRecord } from "@/types/report";
+import type { Process } from "@/types/process";
 
 // Todo o conteúdo deste arquivo são dados mock, usados para testes.
 // Posteriormente serão substituídos pelos dados da API.
@@ -21,6 +22,7 @@ export const MOCK_STATS: DashboardStat[] = [
 export const MOCK_PENDING_ANALYSES: PendingAnalysis[] = [
     {
         id: "1",
+        processId: "1",
         work: "Reforma Escola Central",
         document: "Certidão Federal",
         company:"Construtora Alfa",
@@ -28,6 +30,7 @@ export const MOCK_PENDING_ANALYSES: PendingAnalysis[] = [
     },
     {
         id: "2",
+        processId: "2",
         work: "Pavimentação Rua A",
         document:"FGTS",
         company:"Construtora Beta",
@@ -35,6 +38,7 @@ export const MOCK_PENDING_ANALYSES: PendingAnalysis[] = [
     },
     {
         id:"3",
+        processId: "3",
         work:"Construção UBS",
         document:"Contrato Social",
         company:"Construtora Gama",
@@ -131,4 +135,45 @@ export const MOCK_REPORTS: ReportRecord[] = [
   { id: "4", name: "Documentos - Obra USB", type: "work_documents", generatedBy: "Diego Santos", generatedAt: "2026-10-15", status: "error" },
   { id: "5", name: "Obras por período - OUT/2026", type: "works_by_period", generatedBy: "Rafael Peixe", generatedAt: "2026-10-22", status: "ready" },
   { id: "6", name: "Documentos - Obra HTC", type: "work_documents", generatedBy: "Alan Júnior", generatedAt: "2026-10-22", status: "error" },
+];
+
+export const MOCK_PROCESSES: Process[] = [
+  {
+    id: "1",
+    work: "Reforma Escola Central",
+    documents: [
+      { id: "1", name: "Contrato Social", status: "approved" },
+      { id: "2", name: "Certidão Federal", status: "in_review" },
+      { id: "3", name: "Certidão Estadual", status: "pending" },
+      { id: "4", name: "FGTS", status: "awaiting_correction" },
+      { id: "5", name: "CNDT", status: "rejected" },
+      { id: "6", name: "Balanço Patrimonial", status: "pending" },
+    ],
+  },
+  {
+    id: "2",
+    work: "Pavimentação Rua A",
+    documents: [
+      { id: "1", name: "Contrato Social", status: "approved" },
+      { id: "2", name: "Certidão Federal", status: "approved" },
+      { id: "3", name: "Certidão Estadual", status: "in_review" },
+      { id: "4", name: "Certidão Municipal", status: "pending" },
+      { id: "5", name: "FGTS", status: "awaiting_correction" },
+      { id: "6", name: "CNDT", status: "approved" },
+      { id: "7", name: "Balanço Patrimonial", status: "rejected" },
+      { id: "8", name: "Alvará de Construção", status: "pending" },
+    ],
+  },
+  {
+    id: "3",
+    work: "Construção UBS",
+    documents: [
+      { id: "1", name: "Contrato Social", status: "in_review" },
+      { id: "2", name: "Certidão Federal", status: "approved" },
+      { id: "3", name: "Certidão Estadual", status: "approved" },
+      { id: "4", name: "FGTS", status: "pending" },
+      { id: "5", name: "CNDT", status: "pending" },
+      { id: "6", name: "Balanço Patrimonial", status: "approved" },
+    ],
+  },
 ];
