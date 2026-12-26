@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 import { CompaniesTable } from "@/components/companies/companies-table";
 import { CompanyFilters } from "@/components/companies/company-filters";
+import { NewCompanyDialog } from "@/components/companies/new-company-dialog";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { Pagination } from "@/components/shared/pagination";
-import { Button } from "@/components/ui/button";
 import { getCompanies, type CompanyStatusFilter } from "@/lib/companies";
 import { firstValue, type SearchParams } from "@/lib/search-params";
 
@@ -51,13 +51,7 @@ export default async function CompaniesPage({
             <h1 className="mt-1 text-2xl font-bold text-primary">Empresas</h1>
           </div>
 
-          <Button
-            type="button"
-            // TEMPORÁRIO: levar para o cadastro de empresa quando ele existir.
-            className="h-9 cursor-pointer rounded-sm bg-blue-600 px-10 text-sm text-white hover:bg-blue-600/90"
-          >
-            Adicionar
-          </Button>
+          <NewCompanyDialog />
         </div>
 
         <CompanyFilters defaultSearch={search} defaultStatus={status} total={total} />
