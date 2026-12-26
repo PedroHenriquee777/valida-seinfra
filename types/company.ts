@@ -5,6 +5,11 @@ export type Company = {
   legalName: string;
   tradeName: string;
   cnpj: string;
+  email: string;
+  address: string;
+  phone: string;
+  createdAt: string;
+  updatedAt?: string;
   worksCount: number;
   status: CompanyStatus;
 };
