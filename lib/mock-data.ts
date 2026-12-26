@@ -47,18 +47,18 @@ export const MOCK_PENDING_ANALYSES: PendingAnalysis[] = [
 ];
 
 export const MOCK_COMPANIES: Company[] = [
-  { id: "1", legalName: "Construtora Alfa Ltda", tradeName: "Construtora Alfa", cnpj: "12345678000190", worksCount: 4, status: "active" },
-  { id: "2", legalName: "Edificações Bravo S.A.", tradeName: "Bravo Engenharia", cnpj: "23456789000111", worksCount: 2, status: "active" },
-  { id: "3", legalName: "Construtora Charlie Ltda", tradeName: "Charlie Obras", cnpj: "34567890000122", worksCount: 7, status: "inactive" },
-  { id: "4", legalName: "Delta Empreendimentos Ltda", tradeName: "Delta Empreend.", cnpj: "45678901000133", worksCount: 1, status: "active" },
-  { id: "5", legalName: "Echo Construções Ltda", tradeName: "Echo Construções", cnpj: "12578658000190", worksCount: 0, status: "inactive" },
-  { id: "6", legalName: "Foxtrot Engenharia Ltda", tradeName: "Foxtrot", cnpj: "56789012000144", worksCount: 3, status: "active" },
-  { id: "7", legalName: "Golf Pavimentações S.A.", tradeName: "Golf Pavimentos", cnpj: "67890123000155", worksCount: 5, status: "active" },
-  { id: "8", legalName: "Hotel Infraestrutura Ltda", tradeName: "Hotel Infra", cnpj: "78901234000166", worksCount: 0, status: "inactive" },
-  { id: "9", legalName: "India Saneamento Ltda", tradeName: "India Saneamento", cnpj: "89012345000177", worksCount: 6, status: "active" },
-  { id: "10", legalName: "Juliet Obras Civis Ltda", tradeName: "Juliet Obras", cnpj: "90123456000188", worksCount: 2, status: "active" },
-  { id: "11", legalName: "Kilo Edificações S.A.", tradeName: "Kilo Edificações", cnpj: "01234567000199", worksCount: 1, status: "inactive" },
-  { id: "12", legalName: "Lima Construtora Ltda", tradeName: "Lima Construtora", cnpj: "11223344000155", worksCount: 8, status: "active" },
+  { id: "1", legalName: "Construtora Alfa Ltda", tradeName: "Construtora Alfa", cnpj: "12345678000190", email: "construtora@gmail.com", address: "Rua Monsenhor Leitão", phone: "88994634670", createdAt: "2026-07-17", updatedAt: "2026-09-28", worksCount: 4, status: "active" },
+  { id: "2", legalName: "Edificações Bravo S.A.", tradeName: "Bravo Engenharia", cnpj: "23456789000111", email: "contato@bravoeng.com.br", address: "Av. Santos Dumont, 1200", phone: "85988124503", createdAt: "2026-07-02", worksCount: 2, status: "active" },
+  { id: "3", legalName: "Construtora Charlie Ltda", tradeName: "Charlie Obras", cnpj: "34567890000122", email: "contato@charlieobras.com.br", address: "Rua Padre Cícero, 45", phone: "88996217834", createdAt: "2026-06-21", worksCount: 7, status: "inactive" },
+  { id: "4", legalName: "Delta Empreendimentos Ltda", tradeName: "Delta Empreend.", cnpj: "45678901000133", email: "contato@deltaempreend.com.br", address: "Rua Barão do Rio Branco, 310", phone: "85987450921", createdAt: "2026-06-09", worksCount: 1, status: "active" },
+  { id: "5", legalName: "Echo Construções Ltda", tradeName: "Echo Construções", cnpj: "12578658000190", email: "contato@echoconstrucoes.com.br", address: "Rua São Francisco, 78", phone: "88993563385", createdAt: "2026-05-30", worksCount: 0, status: "inactive" },
+  { id: "6", legalName: "Foxtrot Engenharia Ltda", tradeName: "Foxtrot", cnpj: "56789012000144", email: "contato@foxtrot.eng.br", address: "Av. Dom Luís, 500", phone: "85991028476", createdAt: "2026-05-14", worksCount: 3, status: "active" },
+  { id: "7", legalName: "Golf Pavimentações S.A.", tradeName: "Golf Pavimentos", cnpj: "67890123000155", email: "contato@golfpavimentos.com.br", address: "Rua José de Alencar, 90", phone: "88992457610", createdAt: "2026-04-27", worksCount: 5, status: "active" },
+  { id: "8", legalName: "Hotel Infraestrutura Ltda", tradeName: "Hotel Infra", cnpj: "78901234000166", email: "contato@hotelinfra.com.br", address: "Av. Padre Ibiapina, 233", phone: "88994806132", createdAt: "2026-04-08", worksCount: 0, status: "inactive" },
+  { id: "9", legalName: "India Saneamento Ltda", tradeName: "India Saneamento", cnpj: "89012345000177", email: "contato@indiasaneamento.com.br", address: "Rua Coronel Alves, 17", phone: "85986731245", createdAt: "2026-03-19", worksCount: 6, status: "active" },
+  { id: "10", legalName: "Juliet Obras Civis Ltda", tradeName: "Juliet Obras", cnpj: "90123456000188", email: "contato@julietobras.com.br", address: "Av. Leão Sampaio, 870", phone: "88997014358", createdAt: "2026-02-25", worksCount: 2, status: "active" },
+  { id: "11", legalName: "Kilo Edificações S.A.", tradeName: "Kilo Edificações", cnpj: "01234567000199", email: "contato@kiloedificacoes.com.br", address: "Rua Santa Luzia, 64", phone: "85989356072", createdAt: "2026-02-11", worksCount: 1, status: "inactive" },
+  { id: "12", legalName: "Lima Construtora Ltda", tradeName: "Lima Construtora", cnpj: "11223344000155", email: "contato@limaconstrutora.com.br", address: "Av. Castelo Branco, 1500", phone: "88995682019", createdAt: "2026-01-20", worksCount: 8, status: "active" },
 ];
 
 export const MOCK_WORKS: Work[] = [
