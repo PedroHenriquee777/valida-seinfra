@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+
+import { CompaniesTable } from "@/components/companies/companies-table";
+import { CompanyFilters } from "@/components/companies/company-filters";
+import { NewCompanyDialog } from "@/components/companies/new-company-dialog";
+import { Breadcrumb } from "@/components/shared/breadcrumb";
+import { Pagination } from "@/components/shared/pagination";
+import { getCompanies, type CompanyStatusFilter } from "@/lib/companies";
+import { firstValue, type SearchParams } from "@/lib/search-params";
+
+export const metadata: Metadata = {
+  title: "Empresas | ValidaSEINFRA",
+};
+
+function parseStatus(value: string | undefined): CompanyStatusFilter {
+  return value === "active" || value === "inactive" ? value : "all";
+}
+
+export default async function CompaniesPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  const params = await searchParams;
+
+  const search = firstValue(params.search)?.trim() ?? "";
+  const status = parseStatus(firstValue(params.status));
+  const requestedPage = Number(firstValue(params.page)) || 1;
+
+  const { items, total, page, totalPages } = await getCompanies({
+    search,
+    status,
+    page: requestedPage,
+  });
+
+  // filtros ativos, repassados à paginação para não se perderem ao trocar de página
+  const query: Record<string, string> = {};
+  if (search) query.search = search;
+  if (status !== "all") query.status = status;
+
+  return (
+    <main className="w-full flex-1 bg-background px-4 py-6 sm:px-8 sm:py-8">
+      <section
+        aria-label="Filtros"
+        className="rounded-lg border border-card-border bg-card p-4 sm:p-5"
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <Breadcrumb current="Empresas" />
+
+            <h1 className="mt-1 text-2xl font-bold text-primary">Empresas</h1>
+          </div>
+
+          <NewCompanyDialog />
+        </div>
+
+        <CompanyFilters defaultSearch={search} defaultStatus={status} total={total} />
+      </section>
+
+      <div className="mt-4">
+        <CompaniesTable items={items} />
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-gray-800">
+          Mostrando {items.length} de {total} {total === 1 ? "empresa" : "empresas"}
+        </p>
+
+        <Pagination page={page} totalPages={totalPages} basePath="/empresas" query={query} />
+      </div>
+    </main>
+  );
+}
