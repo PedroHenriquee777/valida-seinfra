@@ -1,5 +1,6 @@
 import { Building2 } from "lucide-react";
 
+import { CompanyDetailsDialog } from "@/components/companies/company-details-dialog";
 import { CompanyStatusBadge } from "@/components/companies/company-status-badge";
 import {
   Table,
@@ -75,13 +76,8 @@ export function CompaniesTable({ items }: CompaniesTableProps) {
                     key={company.id}
                     className="border-row-divider hover:bg-table-header/50"
                   >
-                    <TableCell
-                      className={cn(
-                        CELL_CLASS,
-                        "cursor-pointer font-bold break-words text-primary",
-                      )}
-                    >
-                      {company.legalName}
+                    <TableCell className={cn(CELL_CLASS, "font-bold break-words text-primary")}>
+                      <CompanyDetailsDialog company={company} />
                     </TableCell>
                     <TableCell className={cn(CELL_CLASS, "text-gray-800")}>
                       {company.tradeName}
@@ -108,8 +104,8 @@ export function CompaniesTable({ items }: CompaniesTableProps) {
                 className="rounded-lg border border-card-border bg-card p-4"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <p className="min-w-0 cursor-pointer font-bold break-words text-primary">
-                    {company.legalName}
+                  <p className="min-w-0 font-bold break-words text-primary">
+                    <CompanyDetailsDialog company={company} />
                   </p>
                   <CompanyStatusBadge status={company.status} />
                 </div>
