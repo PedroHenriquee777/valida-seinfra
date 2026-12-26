@@ -16,6 +16,13 @@ export function formatCnpj(value: string): string {
     .replace(/(\d{4})(\d)/, "$1-$2");
 }
 
+export function formatPhone(value: string): string {
+  return onlyDigits(value)
+    .slice(0, 11)
+    .replace(/^(\d{2})(\d)/, "$1 $2")
+    .replace(/(\d{4,5})(\d{4})$/, "$1-$2");
+}
+
 export function formatCode(value: string): string {
   return onlyDigits(value).slice(0, 6);
 }
